@@ -37,6 +37,7 @@ for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).
     const xuid = (await api('/v2/friends/search?gt=' + encodeURIComponent(gt))).profileUsers?.[0]?.id;
     if (!xuid) throw new Error('gamertag introuvable');
     const his = await achievements(xuid);
+    if (process.env.VS_DEBUG) { const t = ((await api('/v2/titles/' + xuid)).titles || []).find(t => String(t.titleId) === String(game.titleId)); console.log(`DEBUG ${gt} : GTA 6 dans son historique = ${!!t}, résumé Xbox = ${t?.achievement?.currentAchievements ?? '?'} succès`); }
     if (!his.total) console.error(`${gt} : Xbox ne renvoie aucun succès GTA 6 (jeu jamais lancé ou succès masqués par ses paramètres de confidentialité)`);
     players.push({ gamertag: gt, got: his.got });
   } catch (e) {

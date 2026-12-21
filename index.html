@@ -75,11 +75,23 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 #vs .gt{font:400 26px/1.1 Anton,Impact,sans-serif;overflow-wrap:anywhere}#vs .ld{font:600 13px Inter,sans-serif;opacity:.95}
 #vs .st{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px}#vs .big{font-size:clamp(26px,4.4vw,36px)}
 #vs .x{font:400 30px Anton,Impact,sans-serif}#vs .bar{margin-top:12px}
-@media(max-width:640px){#vs{grid-template-columns:1fr}#vs .x{text-align:center}}
+@media(max-width:640px){#vs{gap:6px;margin-top:14px}#vs .p{padding:10px 12px}#vs .gt{font-size:20px}#vs .ld{font-size:12px}#vs .st{flex-direction:column;gap:2px;margin-top:4px}#vs .big{font-size:22px}#vs .lbl{font-size:12px}#vs .x{font-size:18px}#vs .bar{margin-top:8px;height:8px}#vsl{font-size:13px;margin-top:10px}header p{font-size:15px}}
 #vsl,#xsync{font-size:14px;margin:12px 0 0;opacity:.95}#xsync{font-size:13px;margin-top:4px}
 .vsb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .vsb span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
 .vsb .ok{border-color:var(--sea);color:var(--sea)}.vsb .first{background:var(--pink);border-color:var(--pink);color:#fff}
+.fl{display:flex;flex-wrap:wrap;gap:8px}
+.embed iframe{display:block;width:100%;height:calc(100dvh - 104px);border:0;background:var(--card)}
+.embed .src{margin:0;padding:8px 16px;font-size:13px;color:var(--mute);text-align:center}.embed .src a{color:var(--pink)}
+body.embedded .views{max-width:none;padding:8px 16px}
+@media(max-width:640px){
+  header{padding:24px 14px 20px}h1{font-size:34px}
+  .views{padding:10px 12px 0}.views a{flex:1;justify-content:center;padding:0 10px}
+  .tools{padding:10px 12px}.fl{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+  .fl::-webkit-scrollbar{display:none}.fl button{flex:none}
+  main{padding:12px}li .h{gap:10px;padding:12px}.gs{font-size:20px}
+  .embed iframe{height:calc(100dvh - 96px)}
+}
 @media(prefers-reduced-motion:reduce){.bar span,summary::before{transition:none}}
 </style>
 </head>
@@ -90,18 +102,22 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 <section id="vs" aria-label="Progression des joueurs"></section>
 <p id="vsl"></p><p id="xsync">Chargement de la progression Xbox…</p>
 </div></header>
-<nav class="views" aria-label="Vues"><a href="#" aria-current="page">Succès</a><a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Carte interactive (IGN) ↗</a><a href="https://gtafits.com" target="_blank" rel="noopener">GTA Fits ↗</a></nav>
+<nav class="views" aria-label="Rubriques"><a href="#" data-v="succes">Succès</a><a href="#maps" data-v="maps">Maps</a><a href="#outfits" data-v="outfits">Outfits</a></nav>
 <div class="tools"><div class="w">
 <input type="search" id="q" placeholder="Rechercher un succès…" aria-label="Rechercher un succès">
+<div class="fl" role="group" aria-label="Filtres">
 <button type="button" data-f="all" aria-pressed="true">Tous</button>
 <button type="button" data-f="secret" aria-pressed="false">Secrets</button>
 <button type="button" data-f="both" aria-pressed="false">Les deux</button>
 <button type="button" data-f="p0" aria-pressed="false">Stageman seul</button>
 <button type="button" data-f="p1" aria-pressed="false">BlackT8 seul</button>
 <button type="button" data-f="none" aria-pressed="false">Personne</button>
+</div>
 </div></div>
 <main id="succes"><div class="cols"><div><ul id="list"></ul><p id="empty">Aucun succès ne correspond.</p></div>
 <aside id="suivi" aria-label="Liste de suivi"><h2>Liste de suivi</h2><p class="note" id="pinc"></p><div id="pins"></div></aside></div></main>
+<section class="embed" id="v-maps" aria-label="Maps" hidden><iframe data-src="https://www.ign.com/maps/gta-6/leonida" title="Carte interactive de Leonida (IGN)" allow="fullscreen; clipboard-write"></iframe><p class="src">Carte interactive d'IGN · <a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Ouvrir sur IGN ↗</a></p></section>
+<section class="embed" id="v-outfits" aria-label="Outfits" hidden><iframe data-src="https://gtafits.com/" title="GTA 6 Fits : tenues de GTA 6" allow="fullscreen; clipboard-write"></iframe><p class="src">Tenues de GTA 6 Fits · <a href="https://gtafits.com/" target="_blank" rel="noopener">Ouvrir sur gtafits.com ↗</a></p></section>
 <footer><div class="w">
 <p><strong>Sources</strong>, consultées le 21/12/2026 :</p>
 <ul>
@@ -111,7 +127,7 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 </ul>
 <p><strong>À savoir :</strong></p>
 <ul>
-<li>Carte : lien vers la <a href="https://www.ign.com/maps/gta-6/leonida">carte interactive d'IGN</a>, qui s'ouvre dans un nouvel onglet.</li>
+<li>Rubriques « Maps » et « Outfits » : sites <a href="https://www.ign.com/maps/gta-6/leonida">IGN</a> et <a href="https://gtafits.com/">GTA 6 Fits</a> affichés tels quels dans la page. Leur contenu et leurs publicités leur appartiennent.</li>
 <li>Grand Theft Auto, ses noms et ses lieux appartiennent à Rockstar Games et Take-Two Interactive. Ce suivi personnel n'a aucun lien officiel avec eux.</li>
 <li>Liste complète d'après la source (55 succès, total 1000 G vérifié). Pas recoupée directement avec l'application Xbox.</li>
 <li>Les noms français viennent de Gamewave et n'ont pas été comparés à une console Xbox en français : ils peuvent différer légèrement. Le nom anglais est affiché sous chaque succès.</li>
@@ -186,7 +202,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // succès dont un lieu se trouve sur la carte : lien vers la carte IGN
 const MAPI=new Set([9,13,14,15,16,17,18,19,21,22,24,25,26,27,28,29,32,33,34,36,37,38,39,41,42,44,47,48,50,53]);
-const tomap=i=>MAPI.has(i)?'<a class="tomap" href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Ouvrir la carte IGN ↗</a>':'';
+const tomap=i=>MAPI.has(i)?'<a class="tomap" href="#maps">Voir sur la carte (Maps)</a>':'';
 const id=i=>'a'+String(i+1).padStart(2,'0');
 const G=k=>A[+k.slice(1)-1][2];
 // progression lue dans xbox.json (workflow .github/workflows/xbox.yml) ; P[0] et P[1] = les deux joueurs, at = {id: date de déblocage}
@@ -243,6 +259,21 @@ async function xbox(){
   }catch(e){$('xsync').textContent='Progression Xbox indisponible pour le moment.'}
 }
 xbox();setInterval(xbox,60000);
+}
+</script>
+<script>
+// rubriques : #maps et #outfits affichent un site intégré (chargé à la première ouverture), sinon la liste des succès
+{
+const V=['maps','outfits'],parts=['header','.tools','main','footer'].map(x=>document.querySelector(x));
+function view(){
+  const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'succes';
+  parts.forEach(e=>e.hidden=v!=='succes');
+  V.forEach(n=>{const sec=document.getElementById('v-'+n);sec.hidden=v!==n;const fr=sec.querySelector('iframe');if(v===n&&!fr.src)fr.src=fr.dataset.src});
+  document.querySelectorAll('.views a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.body.classList.toggle('embedded',v!=='succes');
+  if(v!=='succes')scrollTo(0,0);
+}
+addEventListener('hashchange',view);view();
 }
 </script>
 </body>

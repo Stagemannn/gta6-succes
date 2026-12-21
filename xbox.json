@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T20:24:26.254Z",
+  "updated": "2026-12-21T20:21:45.646Z",
   "title": "Grand Theft Auto VI",
   "titleId": "2035456122",
   "total": 55,
@@ -42,7 +42,7 @@
     {
       "gamertag": "Stageman",
       "me": true,
-      "pic": null,
+      "pic": "https://images-eds-ssl.xboxlive.com/image?url=wHwbXKif8cus8csoZ03RW3apWESZjav65Yncai8aRmWL5wD_dXiCeIhr2I61i4BQ2QyxLloiKxPg2FXB2bFdwqZoMrPWrvLWyW8rbDMfcwpwaIvhdtOqMbX.mOPmXvBAsrEunawG7XnUl32NgUGvt1dDfFCmqfAqxMhDgD5WR4qV4NcjeZbnsg3l6N1VJevY&format=png",
       "got": {
         "Just Like Paradise": "2026-11-18T12:12:46.7100000Z",
         "Paradise Lost": "2026-11-23T02:25:25.6100000Z",
@@ -78,6 +78,11 @@
         "Little Boxes": "2026-12-01T16:53:05.2730000Z",
         "On the Spot": "2026-11-29T17:25:50.1470000Z"
       }
+    },
+    {
+      "gamertag": "BlackT8",
+      "pic": "https://images-eds-ssl.xboxlive.com/image?url=7OTVnZUMVj4OV2zUUGecWvn3U00nQQLfK7_kwpANoggl4i98Tettx3OGu15kqsxFCF2SFbcCIKKaN7xxfhqxMAzfQeJb3kSfJeX.BsT4VdQ-&background=0xababab&mode=Padding&format=png&w=424&h=424",
+      "got": {}
     }
   ]
 }

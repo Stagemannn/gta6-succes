@@ -13,6 +13,10 @@ const setting = (u, k) => u?.settings?.find(s => s.id === k)?.value;
 // l'image Xbox en mode « Padding » répond 400 sans taille : on en ajoute une
 const pic = u => { const v = setting(u, 'GameDisplayPicRaw'); return !v ? null : /mode=Padding/i.test(v) && !/[?&]w=/.test(v) ? v + '&w=424&h=424' : v; };
 
+let prev = {};
+try { prev = JSON.parse(readFileSync('xbox.json', 'utf8')); } catch {}
+const before = gt => (prev.players || []).find(p => p.gamertag === gt);
+
 const th = await api('/v2/titles');
 const titles = th.titles || [];
 const game = process.env.XBOX_TITLE_ID
@@ -33,7 +37,9 @@ async function achievements(xuid) {
 }
 
 const mine = await achievements(myXuid);
-const players = [{ gamertag: process.env.ME_NAME || setting(me, 'Gamertag') || 'Joueur 1', me: true, pic: pic(me), got: mine.got }];
+const myName = process.env.ME_NAME || setting(me, 'Gamertag') || 'Joueur 1';
+// OpenXBL renvoie parfois un profil vide : on garde alors l'image du passage précédent
+const players = [{ gamertag: myName, me: true, pic: pic(me) || before(myName)?.pic || null, got: mine.got }];
 for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
   try {
     const prof = (await api('/v2/friends/search?gt=' + encodeURIComponent(gt))).profileUsers?.[0];
@@ -41,16 +47,15 @@ for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).
     if (!xuid) throw new Error('gamertag introuvable');
     const his = await achievements(xuid);
     if (!his.total) console.error(`${gt} : Xbox ne renvoie aucun succès GTA 6 (jeu jamais lancé ou succès masqués par ses paramètres de confidentialité)`);
-    players.push({ gamertag: gt, pic: pic(prof), got: his.got });
+    players.push({ gamertag: gt, pic: pic(prof) || before(gt)?.pic || null, got: his.got });
   } catch (e) {
     // profil privé ou gamertag faux : on garde la synchro des autres joueurs
     console.error(`${gt} : ${e.message.split(' {')[0]}`);
+    if (before(gt)) players.push(before(gt)); // réponse ratée : on garde ses dernières données
   }
 }
 for (const p of players) console.log(`${p.gamertag} : ${Object.keys(p.got).length}/${mine.total} succès`);
 
-let prev = {};
-try { prev = JSON.parse(readFileSync('xbox.json', 'utf8')); } catch {}
 if (JSON.stringify(prev.players) === JSON.stringify(players)) { console.log('Aucun changement.'); process.exit(0); }
 writeFileSync('xbox.json', JSON.stringify({
   updated: new Date().toISOString(), title: game.name, titleId: String(game.titleId), total: mine.total,

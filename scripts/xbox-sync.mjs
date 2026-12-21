@@ -36,7 +36,9 @@ for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).
   try {
     const xuid = (await api('/v2/friends/search?gt=' + encodeURIComponent(gt))).profileUsers?.[0]?.id;
     if (!xuid) throw new Error('gamertag introuvable');
-    players.push({ gamertag: gt, got: (await achievements(xuid)).got });
+    const his = await achievements(xuid);
+    if (!his.total) console.error(`${gt} : Xbox ne renvoie aucun succès GTA 6 (jeu jamais lancé ou succès masqués par ses paramètres de confidentialité)`);
+    players.push({ gamertag: gt, got: his.got });
   } catch (e) {
     // profil privé ou gamertag faux : on garde la synchro des autres joueurs
     console.error(`${gt} : ${e.message.split(' {')[0]}`);

@@ -33,6 +33,7 @@ async function achievements(xuid) {
   const res = await api(`/v2/achievements/player/${xuid}/${game.titleId}`);
   const list = Array.isArray(res) ? res : res.achievements || [];
   const got = {};
+  if (process.env.PROG_DEBUG && xuid === myXuid) { const sample = list.filter(a => a.progressState !== 'Achieved').slice(0, 12).map(a => `${a.name} | ${a.progressState} | ${JSON.stringify(a.progression?.requirements || [])}`); console.log('PROG', list.filter(a => a.progressState === 'InProgress').length, 'en cours\n' + sample.join('\n')); }
   for (const a of list) if (a.progressState === 'Achieved') got[a.name] = a.progression?.timeUnlocked || null;
   return { total: list.length, got };
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T19:07:31.328Z",
+  "updated": "2026-12-21T19:22:02.894Z",
   "title": "Grand Theft Auto VI",
   "titleId": "2035456122",
   "total": 55,
@@ -37,5 +37,50 @@
     "Vice City, Baby!",
     "Whip It Good",
     "You Gotta Know When to Get Off"
+  ],
+  "players": [
+    {
+      "gamertag": "Stagemannn",
+      "me": true,
+      "got": {
+        "Just Like Paradise": "2026-11-18T12:12:46.7100000Z",
+        "Paradise Lost": "2026-11-23T02:25:25.6100000Z",
+        "T**s Ass Drug Money": "2026-11-24T17:41:12.3400000Z",
+        "Vice City, Baby!": "2026-12-11T21:37:56.6870000Z",
+        "Top Of The World, Ma": "2026-12-18T02:43:23.3400000Z",
+        "You Gotta Know When to Get Off": "2026-12-19T00:03:15.2770000Z",
+        "Trust": "2026-11-23T17:53:52.6500000Z",
+        "Break the Bank": "2026-12-11T21:18:00.5870000Z",
+        "Family Matters": "2026-12-17T00:39:03.9070000Z",
+        "DWNFALL": "2026-12-17T13:04:46.5900000Z",
+        "Hi-Jacked": "2026-12-17T17:41:02.0770000Z",
+        "Snow Storm": "2026-12-18T17:48:27.6230000Z",
+        "Baited My Tackle": "2026-11-18T22:23:42.1670000Z",
+        "Road to Rehabilitation": "2026-12-02T12:23:04.1830000Z",
+        "The Lone Rider": "2026-12-07T00:47:46.4200000Z",
+        "Supply & Demand": "2026-12-16T01:25:40.2700000Z",
+        "Spin On This!": "2026-12-01T22:52:21.1170000Z",
+        "Positive Mental Attitude": "2026-12-21T00:19:23.7170000Z",
+        "Hot Together": "2026-12-17T18:51:28.3070000Z",
+        "Whip It Good": "2026-11-23T21:23:02.3070000Z",
+        "Catch Me If You Can": "2026-12-21T18:36:45.2030000Z",
+        "Challenging Tank": "2026-12-21T18:40:54.4500000Z",
+        "A Classic Blitz Play": "2026-12-02T23:05:38.2830000Z",
+        "Pest Control": "2026-12-15T12:42:16.9570000Z",
+        "In The Beginning…": "2026-12-21T15:44:50.2170000Z",
+        "Capital Offense": "2026-12-01T15:30:27.2170000Z",
+        "Let’s Go Bowling": "2026-12-01T15:55:28.8130000Z",
+        "Personal Best": "2026-12-03T01:01:33.5870000Z",
+        "The Truth Is Out There": "2026-11-26T00:53:40.1900000Z",
+        "Dime on the Dollar": "2026-12-07T12:34:41.0930000Z",
+        "Treat Yo Self": "2026-11-24T20:13:30.6730000Z",
+        "Little Boxes": "2026-12-01T16:53:05.2730000Z",
+        "On the Spot": "2026-11-29T17:25:50.1470000Z"
+      }
+    },
+    {
+      "gamertag": "BlackT8",
+      "got": {}
+    }
   ]
 }

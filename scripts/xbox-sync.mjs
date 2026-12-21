@@ -48,11 +48,13 @@ const mine = await achievements(myXuid);
 const myName = process.env.ME_NAME || setting(me, 'Gamertag') || 'Joueur 1';
 // OpenXBL renvoie parfois un profil vide : on garde alors l'image du passage précédent
 const players = [{ gamertag: myName, me: true, pic: pic(me) || fixPic(before(myName)?.pic), got: mine.got, prog: mine.prog }];
-for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
+for (const tag of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
+  const gt = tag.split('#')[0]; // pseudo affiché, sans le suffixe #1234
   try {
-    const prof = (await api('/v2/friends/search?gt=' + encodeURIComponent(gt))).profileUsers?.[0];
+    const prof = (await api('/v2/friends/search?gt=' + encodeURIComponent(tag.replace('#', '')))).profileUsers?.[0];
     const xuid = prof?.id;
     if (!xuid) throw new Error('gamertag introuvable');
+    console.log(`${tag} -> profil Xbox « ${setting(prof, 'Gamertag')} »`);
     const his = await achievements(xuid);
     if (!his.total) console.error(`${gt} : Xbox ne renvoie aucun succès GTA 6 (jeu jamais lancé ou succès masqués par ses paramètres de confidentialité)`);
     players.push({ gamertag: gt, pic: pic(prof) || fixPic(before(gt)?.pic), got: his.got, prog: his.prog });

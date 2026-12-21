@@ -19,7 +19,7 @@ jobs:
           OPENXBL_KEY: ${{ secrets.OPENXBL_KEY }}
           XBOX_TITLE_ID: ${{ vars.XBOX_TITLE_ID }}
           ME_NAME: Stageman   # pseudo affiché pour le propriétaire de la clé
-          VS_GAMERTAGS: BlackT8   # joueurs du mode VS, séparés par des virgules
+          VS_GAMERTAGS: 'BlackT8#4091'   # joueurs du mode VS, séparés par des virgules
       - name: Enregistrer xbox.json
         run: |
           [ -f xbox.json ] || exit 0

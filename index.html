@@ -82,6 +82,8 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 .vsb .ok{border-color:var(--sea);color:var(--sea)}.vsb .first{background:var(--pink);border-color:var(--pink);color:#fff}
 .fl{display:flex;flex-wrap:wrap;gap:8px}
 .embed iframe{display:block;width:100%;height:calc(100dvh - 104px);border:0;background:var(--card)}
+.embed .login{margin:0;padding:8px 16px;font-size:13px;line-height:1.4;color:var(--ink);background:var(--card);border-bottom:1px solid var(--line);text-align:center}.embed .login a{color:var(--pink);font-weight:600;white-space:nowrap}
+#v-maps iframe{height:calc(100dvh - 150px)}
 .embed .src{margin:0;padding:8px 16px;font-size:13px;color:var(--mute);text-align:center}.embed .src a{color:var(--pink)}
 body.embedded .views{max-width:none;padding:8px 16px}
 @media(max-width:640px){
@@ -91,6 +93,7 @@ body.embedded .views{max-width:none;padding:8px 16px}
   .fl::-webkit-scrollbar{display:none}.fl button{flex:none}
   main{padding:12px}li .h{gap:10px;padding:12px}.gs{font-size:20px}
   .embed iframe{height:calc(100dvh - 96px)}
+  #v-maps iframe{height:calc(100dvh - 172px)}
 }
 @media(prefers-reduced-motion:reduce){.bar span,summary::before{transition:none}}
 </style>
@@ -116,7 +119,7 @@ body.embedded .views{max-width:none;padding:8px 16px}
 </div></div>
 <main id="succes"><div class="cols"><div><ul id="list"></ul><p id="empty">Aucun succès ne correspond.</p></div>
 <aside id="suivi" aria-label="Liste de suivi"><h2>Liste de suivi</h2><p class="note" id="pinc"></p><div id="pins"></div></aside></div></main>
-<section class="embed" id="v-maps" aria-label="Maps" hidden><iframe data-src="https://www.ign.com/maps/gta-6/leonida" title="Carte interactive de Leonida (IGN)" allow="fullscreen; clipboard-write"></iframe><p class="src">Carte interactive d'IGN · <a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Ouvrir sur IGN ↗</a></p></section>
+<section class="embed" id="v-maps" aria-label="Maps" hidden><p class="login">Les navigateurs bloquent la connexion IGN dans la page. Pour utiliser son compte : <a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">ouvrir la carte sur IGN ↗</a></p><iframe data-src="https://www.ign.com/maps/gta-6/leonida" title="Carte interactive de Leonida (IGN)" allow="fullscreen; clipboard-write"></iframe><p class="src">Carte interactive d'IGN · <a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Ouvrir sur IGN ↗</a></p></section>
 <section class="embed" id="v-outfits" aria-label="Outfits" hidden><iframe data-src="https://gtafits.com/" title="GTA 6 Fits : tenues de GTA 6" allow="fullscreen; clipboard-write"></iframe><p class="src">Tenues de GTA 6 Fits · <a href="https://gtafits.com/" target="_blank" rel="noopener">Ouvrir sur gtafits.com ↗</a></p></section>
 <footer><div class="w">
 <p><strong>Sources</strong>, consultées le 21/12/2026 :</p>

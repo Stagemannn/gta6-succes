@@ -75,8 +75,8 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 #vs .gt{font:400 26px/1.1 Anton,Impact,sans-serif;overflow-wrap:anywhere}#vs .ld{font:600 13px Inter,sans-serif;opacity:.95}
 #vs .st{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px}#vs .big{font-size:clamp(26px,4.4vw,36px)}
 #vs .x{font:400 30px Anton,Impact,sans-serif}#vs .bar{margin-top:12px}
-@media(max-width:640px){#vs{gap:6px;margin-top:14px}#vs .p{padding:10px 12px}#vs .gt{font-size:20px}#vs .ld{font-size:12px}#vs .st{flex-direction:column;gap:2px;margin-top:4px}#vs .big{font-size:22px}#vs .lbl{font-size:12px}#vs .x{font-size:18px}#vs .bar{margin-top:8px;height:8px}#vsl{font-size:13px;margin-top:10px}header p{font-size:15px}}
-#vsl,#xsync{font-size:14px;margin:12px 0 0;opacity:.95}#xsync{font-size:13px;margin-top:4px}
+@media(max-width:640px){#vs{gap:6px;margin-top:14px}#vs .p{padding:10px 12px}#vs .gt{font-size:20px}#vs .ld{font-size:12px}#vs .st{flex-direction:column;gap:2px;margin-top:4px}#vs .big{font-size:22px}#vs .lbl{font-size:12px}#vs .x{font-size:18px}#vs .bar{margin-top:8px;height:8px}header p{font-size:15px}}
+#xsync{font-size:13px;margin:12px 0 0;opacity:.95}
 .vsb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .vsb span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
 .vsb .ok{border-color:var(--sea);color:var(--sea)}.vsb .first{background:var(--pink);border-color:var(--pink);color:#fff}
@@ -100,7 +100,7 @@ body.embedded .views{max-width:none;padding:8px 16px}
 <h1>Road to 100% <span style="color:#ffd166">Versus Edition</span></h1>
 <p>Les 55 succès Xbox de GTA 6, secrets révélés : Stageman contre BlackT8.</p>
 <section id="vs" aria-label="Progression des joueurs"></section>
-<p id="vsl"></p><p id="xsync">Chargement de la progression Xbox…</p>
+<p id="xsync">Chargement de la progression Xbox…</p>
 </div></header>
 <nav class="views" aria-label="Rubriques"><a href="#" data-v="succes">Succès</a><a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Maps ↗</a><a href="#outfits" data-v="outfits">Outfits</a></nav>
 <div class="tools"><div class="w">
@@ -215,16 +215,14 @@ $('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><div class="h"><span><span 
 const badges=k=>{const d=[P[0].at[k],P[1].at[k]],first=d[0]&&d[1]?(d[0]<d[1]?0:1):-1;
   return P.map((p,j)=>`<span class="${has(j,k)?'ok':''}${first===j?' first':''}">${esc(p.name)} ${has(j,k)?'✓'+(d[j]?' '+day(d[j]):''):'—'}${first===j?' · 1er':''}</span>`).join('')};
 function upd(){
-  let shown=0;const c={both:0,p0:0,p1:0,none:0};
+  let shown=0;
   A.forEach((a,i)=>{const k=id(i),x=has(0,k),y=has(1,k),li=$('r'+k);
-    const cat=x&&y?'both':x?'p0':y?'p1':'none';c[cat]++;
     li.classList.toggle('got',x&&y);$('v'+k).innerHTML=badges(k);
     const vis=(f==='all'||(f==='g0'&&x)||(f==='g1'&&y)||(f==='m0'&&!x)||(f==='m1'&&!y)||(f==='none'&&!x&&!y))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
     li.hidden=!vis;if(vis)shown++});
   const S=P.map(p=>{const ks=Object.keys(p.at);return{n:ks.length,g:ks.reduce((s,k)=>s+G(k),0)}});
   const lead=S[0].g===S[1].g?-1:S[0].g>S[1].g?0:1;
   $('vs').innerHTML=P.map((p,j)=>`<div class="p${lead===j?' lead':''}"><div class="gt">${esc(p.name)}</div><div class="ld">${lead===j?'En tête':'&nbsp;'}</div><div class="st"><div><div class="big">${S[j].n} / 55</div><div class="lbl">succès</div></div><div><div class="big">${S[j].g} / 1000</div><div class="lbl">Gamerscore</div></div><div><div class="big">${Math.round(S[j].n/55*100)} %</div><div class="lbl">progression</div></div></div><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></div>`).join('<div class="x" aria-hidden="true">VS</div>');
-  $('vsl').textContent=(lead<0?'Égalité au Gamerscore.':`${P[lead].name} mène de ${Math.abs(S[0].g-S[1].g)} G.`)+` Les deux : ${c.both} · ${P[0].name} seul : ${c.p0} · ${P[1].name} seul : ${c.p1} · personne : ${c.none}.`;
   P.forEach((p,j)=>{document.querySelector(`[data-f=g${j}]`).textContent=p.name+' obtenu';document.querySelector(`[data-f=m${j}]`).textContent=p.name+' manquant'});
   $('empty').style.display=shown?'none':'block';
   document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));

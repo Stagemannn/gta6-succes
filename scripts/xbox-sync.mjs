@@ -10,8 +10,9 @@ const api = async p => {
   return j.content ?? j; // OpenXBL enveloppe la réponse Xbox dans « content »
 };
 const setting = (u, k) => u?.settings?.find(s => s.id === k)?.value;
-// l'image Xbox en mode « Padding » répond 400 sans taille : on en ajoute une
-const pic = u => { const v = setting(u, 'GameDisplayPicRaw'); return !v ? null : /mode=Padding/i.test(v) && !/[?&]w=/.test(v) ? v + '&w=424&h=424' : v; };
+// le mode « Padding » de Xbox répond 400 sans taille, et sinon rapetisse l'image dans un cadre gris : on le retire
+const fixPic = v => { if (!v) return null; v = v.replace(/&(mode|background)=[^&]*/gi, ''); return /[?&]w=/.test(v) ? v : v + '&w=424&h=424'; };
+const pic = u => fixPic(setting(u, 'GameDisplayPicRaw'));
 
 let prev = {};
 try { prev = JSON.parse(readFileSync('xbox.json', 'utf8')); } catch {}
@@ -39,7 +40,7 @@ async function achievements(xuid) {
 const mine = await achievements(myXuid);
 const myName = process.env.ME_NAME || setting(me, 'Gamertag') || 'Joueur 1';
 // OpenXBL renvoie parfois un profil vide : on garde alors l'image du passage précédent
-const players = [{ gamertag: myName, me: true, pic: pic(me) || before(myName)?.pic || null, got: mine.got }];
+const players = [{ gamertag: myName, me: true, pic: pic(me) || fixPic(before(myName)?.pic), got: mine.got }];
 for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
   try {
     const prof = (await api('/v2/friends/search?gt=' + encodeURIComponent(gt))).profileUsers?.[0];
@@ -47,7 +48,7 @@ for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).
     if (!xuid) throw new Error('gamertag introuvable');
     const his = await achievements(xuid);
     if (!his.total) console.error(`${gt} : Xbox ne renvoie aucun succès GTA 6 (jeu jamais lancé ou succès masqués par ses paramètres de confidentialité)`);
-    players.push({ gamertag: gt, pic: pic(prof) || before(gt)?.pic || null, got: his.got });
+    players.push({ gamertag: gt, pic: pic(prof) || fixPic(before(gt)?.pic), got: his.got });
   } catch (e) {
     // profil privé ou gamertag faux : on garde la synchro des autres joueurs
     console.error(`${gt} : ${e.message.split(' {')[0]}`);

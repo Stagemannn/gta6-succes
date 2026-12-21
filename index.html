@@ -82,8 +82,6 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 .vsb .ok{border-color:var(--sea);color:var(--sea)}.vsb .first{background:var(--pink);border-color:var(--pink);color:#fff}
 .fl{display:flex;flex-wrap:wrap;gap:8px}
 .embed iframe{display:block;width:100%;height:calc(100dvh - 104px);border:0;background:var(--card)}
-.embed .login{margin:0;padding:8px 16px;font-size:13px;line-height:1.4;color:var(--ink);background:var(--card);border-bottom:1px solid var(--line);text-align:center}.embed .login a{color:var(--pink);font-weight:600;white-space:nowrap}
-#v-maps iframe{height:calc(100dvh - 150px)}
 .embed .src{margin:0;padding:8px 16px;font-size:13px;color:var(--mute);text-align:center}.embed .src a{color:var(--pink)}
 body.embedded .views{max-width:none;padding:8px 16px}
 @media(max-width:640px){
@@ -93,7 +91,6 @@ body.embedded .views{max-width:none;padding:8px 16px}
   .fl::-webkit-scrollbar{display:none}.fl button{flex:none}
   main{padding:12px}li .h{gap:10px;padding:12px}.gs{font-size:20px}
   .embed iframe{height:calc(100dvh - 96px)}
-  #v-maps iframe{height:calc(100dvh - 172px)}
 }
 @media(prefers-reduced-motion:reduce){.bar span,summary::before{transition:none}}
 </style>
@@ -105,7 +102,7 @@ body.embedded .views{max-width:none;padding:8px 16px}
 <section id="vs" aria-label="Progression des joueurs"></section>
 <p id="vsl"></p><p id="xsync">Chargement de la progression Xbox…</p>
 </div></header>
-<nav class="views" aria-label="Rubriques"><a href="#" data-v="succes">Succès</a><a href="#maps" data-v="maps">Maps</a><a href="#outfits" data-v="outfits">Outfits</a></nav>
+<nav class="views" aria-label="Rubriques"><a href="#" data-v="succes">Succès</a><a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Maps ↗</a><a href="#outfits" data-v="outfits">Outfits</a></nav>
 <div class="tools"><div class="w">
 <input type="search" id="q" placeholder="Rechercher un succès…" aria-label="Rechercher un succès">
 <div class="fl" role="group" aria-label="Filtres">
@@ -119,7 +116,6 @@ body.embedded .views{max-width:none;padding:8px 16px}
 </div></div>
 <main id="succes"><div class="cols"><div><ul id="list"></ul><p id="empty">Aucun succès ne correspond.</p></div>
 <aside id="suivi" aria-label="Liste de suivi"><h2>Liste de suivi</h2><p class="note" id="pinc"></p><div id="pins"></div></aside></div></main>
-<section class="embed" id="v-maps" aria-label="Maps" hidden><p class="login">Les navigateurs bloquent la connexion IGN dans la page. Pour utiliser son compte : <a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">ouvrir la carte sur IGN ↗</a></p><iframe data-src="https://www.ign.com/maps/gta-6/leonida" title="Carte interactive de Leonida (IGN)" allow="fullscreen; clipboard-write"></iframe><p class="src">Carte interactive d'IGN · <a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Ouvrir sur IGN ↗</a></p></section>
 <section class="embed" id="v-outfits" aria-label="Outfits" hidden><iframe data-src="https://gtafits.com/" title="GTA 6 Fits : tenues de GTA 6" allow="fullscreen; clipboard-write"></iframe><p class="src">Tenues de GTA 6 Fits · <a href="https://gtafits.com/" target="_blank" rel="noopener">Ouvrir sur gtafits.com ↗</a></p></section>
 <footer><div class="w">
 <p><strong>Sources</strong>, consultées le 21/12/2026 :</p>
@@ -130,7 +126,7 @@ body.embedded .views{max-width:none;padding:8px 16px}
 </ul>
 <p><strong>À savoir :</strong></p>
 <ul>
-<li>Rubriques « Maps » et « Outfits » : sites <a href="https://www.ign.com/maps/gta-6/leonida">IGN</a> et <a href="https://gtafits.com/">GTA 6 Fits</a> affichés tels quels dans la page. Leur contenu et leurs publicités leur appartiennent.</li>
+<li>« Maps » ouvre la <a href="https://www.ign.com/maps/gta-6/leonida">carte interactive d'IGN</a> dans un nouvel onglet. « Outfits » affiche le site <a href="https://gtafits.com/">GTA 6 Fits</a> tel quel dans la page : son contenu lui appartient.</li>
 <li>Grand Theft Auto, ses noms et ses lieux appartiennent à Rockstar Games et Take-Two Interactive. Ce suivi personnel n'a aucun lien officiel avec eux.</li>
 <li>Liste complète d'après la source (55 succès, total 1000 G vérifié). Pas recoupée directement avec l'application Xbox.</li>
 <li>Les noms français viennent de Gamewave et n'ont pas été comparés à une console Xbox en français : ils peuvent différer légèrement. Le nom anglais est affiché sous chaque succès.</li>
@@ -205,7 +201,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // succès dont un lieu se trouve sur la carte : lien vers la carte IGN
 const MAPI=new Set([9,13,14,15,16,17,18,19,21,22,24,25,26,27,28,29,32,33,34,36,37,38,39,41,42,44,47,48,50,53]);
-const tomap=i=>MAPI.has(i)?'<a class="tomap" href="#maps">Voir sur la carte (Maps)</a>':'';
+const tomap=i=>MAPI.has(i)?'<a class="tomap" href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Voir sur la carte IGN ↗</a>':'';
 const id=i=>'a'+String(i+1).padStart(2,'0');
 const G=k=>A[+k.slice(1)-1][2];
 // progression lue dans xbox.json (workflow .github/workflows/xbox.yml) ; P[0] et P[1] = les deux joueurs, at = {id: date de déblocage}
@@ -265,9 +261,9 @@ xbox();setInterval(xbox,60000);
 }
 </script>
 <script>
-// rubriques : #maps et #outfits affichent un site intégré (chargé à la première ouverture), sinon la liste des succès
+// rubriques : #outfits affiche un site intégré (chargé à la première ouverture), sinon la liste des succès
 {
-const V=['maps','outfits'],parts=['header','.tools','main','footer'].map(x=>document.querySelector(x));
+const V=['outfits'],parts=['header','.tools','main','footer'].map(x=>document.querySelector(x));
 function view(){
   const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'succes';
   parts.forEach(e=>e.hidden=v!=='succes');

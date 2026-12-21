@@ -31,7 +31,7 @@ async function achievements(xuid) {
 }
 
 const mine = await achievements(myXuid);
-const players = [{ gamertag: setting(me, 'Gamertag') || 'Moi', me: true, got: mine.got }];
+const players = [{ gamertag: process.env.ME_NAME || setting(me, 'Gamertag') || 'Joueur 1', me: true, got: mine.got }];
 for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
   try {
     const xuid = (await api('/v2/friends/search?gt=' + encodeURIComponent(gt))).profileUsers?.[0]?.id;

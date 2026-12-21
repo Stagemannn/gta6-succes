@@ -1,7 +1,7 @@
 name: Synchro Xbox
 on:
   schedule:
-    - cron: '*/10 * * * *'   # GitHub peut retarder ces lancements de plusieurs minutes
+    - cron: '*/5 * * * *'     # GitHub peut retarder ces lancements de plusieurs minutes
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,6 +18,7 @@ jobs:
         env:
           OPENXBL_KEY: ${{ secrets.OPENXBL_KEY }}
           XBOX_TITLE_ID: ${{ vars.XBOX_TITLE_ID }}
+          ME_NAME: Stageman   # pseudo affiché pour le propriétaire de la clé
           VS_GAMERTAGS: BlackT8   # joueurs du mode VS, séparés par des virgules
       - name: Enregistrer xbox.json
         run: |

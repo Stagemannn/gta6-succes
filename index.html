@@ -70,12 +70,20 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 .note{font-size:13px;color:var(--mute);margin:0}
 .lnk{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--pink);cursor:pointer;padding:6px 0;min-height:36px;text-align:left}
 .tomap{text-decoration:none;display:inline-flex;margin:0 8px 12px 0;font:600 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--sea);background:transparent;color:var(--sea);cursor:pointer;align-items:center}
-#vs{margin-top:22px;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
-#vs .p{background:rgba(255,255,255,.15);border-radius:14px;padding:14px 16px}
-#vs .gt{font:400 26px/1.1 Anton,Impact,sans-serif;overflow-wrap:anywhere}
-#vs .st{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px}#vs .big{font-size:clamp(26px,4.4vw,36px)}
-#vs .x{font:400 30px Anton,Impact,sans-serif}#vs .bar{margin-top:12px}
-@media(max-width:640px){#vs{gap:6px;margin-top:14px}#vs .p{padding:10px 12px}#vs .gt{font-size:20px}#vs .st{flex-direction:column;gap:2px;margin-top:4px}#vs .big{font-size:22px}#vs .lbl{font-size:12px}#vs .x{font-size:18px}#vs .bar{margin-top:8px;height:8px}header p{font-size:15px}}
+#vs{margin-top:26px;display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+/* cartes joueurs façon carte de collection */
+.card{justify-self:center;width:100%;max-width:270px;background:linear-gradient(160deg,#fff9ec,#f1dfbd);color:#2a0f3d;border-radius:14px;padding:10px 10px 14px;box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 0 0 3px #ffd166;transform:rotate(-2deg)}
+.card+.x+.card{transform:rotate(2deg)}
+.card .ph{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#ff2e88,#7b2ff7);display:grid;place-items:center;color:#fff;font-size:72px}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .tm{position:absolute;top:8px;left:8px;background:#2a0f3d;color:#ffd166;font-size:14px;padding:2px 8px;border-radius:6px;letter-spacing:1px}
+.card .nm{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#ff2e88,#ff9a3c);color:#fff;font-size:26px;line-height:1.1;padding:6px 10px;overflow-wrap:anywhere}
+.card dl{margin:10px 4px 0;display:grid;gap:2px}
+.card dl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted rgba(42,15,61,.35);padding:2px 0}
+.card dt{font-size:16px;letter-spacing:1px;opacity:.8}.card dd{margin:0;font-size:20px;white-space:nowrap}
+.card .bar{margin:10px 4px 0;height:10px;background:rgba(42,15,61,.15)}.card .bar span{background:linear-gradient(90deg,#ff2e88,#ff9a3c)}
+#vs .x{font-size:34px}
+@media(max-width:640px){#vs{gap:8px;margin-top:18px}.card{padding:7px 7px 10px}.card .nm{font-size:18px;padding:4px 7px}.card .tm{font-size:11px;top:6px;left:6px}.card .ph{font-size:48px}.card dt{font-size:11px;letter-spacing:0}.card dd{font-size:14px;letter-spacing:0}.card dl div{gap:4px}.card dl{margin:7px 2px 0}.card .bar{margin:8px 2px 0;height:8px}#vs .x{font-size:20px}}
 #xsync{font-size:13px;margin:12px 0 0;opacity:.95}
 .vsb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .vsb span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
@@ -94,8 +102,7 @@ body.embedded .views{max-width:none;padding:8px 16px}
 }
 /* police façon GTA (Pricedown, Typodermic) pour tout l'en-tête */
 header,header *{font-family:'Pricedown Bl',Anton,Impact,sans-serif!important;letter-spacing:.5px}
-header p{font-size:21px;letter-spacing:1px}#vs .lbl{font-size:17px;letter-spacing:1px}#xsync{font-size:18px!important}
-@media(max-width:640px){header p{font-size:18px}#vs .lbl{font-size:15px}#xsync{font-size:16px!important}}
+#xsync{font-family:Inter,system-ui,sans-serif!important;font-style:italic;letter-spacing:0;margin-top:22px}
 .crown{display:inline-block;width:1em;height:1em;margin-left:8px;vertical-align:-.05em;color:#ffd166}
 @media(prefers-reduced-motion:reduce){.bar span,summary::before{transition:none}}
 </style>
@@ -103,7 +110,6 @@ header p{font-size:21px;letter-spacing:1px}#vs .lbl{font-size:17px;letter-spacin
 <body>
 <header><div class="w">
 <h1>Road to 100% <span style="color:#ffd166">Versus Edition</span></h1>
-<p>Les 55 succès Xbox de GTA 6, secrets révélés : Stageman contre BlackT8.</p>
 <section id="vs" aria-label="Progression des joueurs"></section>
 <p id="xsync">Chargement de la progression Xbox…</p>
 </div></header>
@@ -228,7 +234,7 @@ function upd(){
   const crown='<svg class="crown" viewBox="0 0 24 24" role="img" aria-label="En tête"><title>En tête</title><path fill="currentColor" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg>';
   const S=P.map(p=>{const ks=Object.keys(p.at);return{n:ks.length,g:ks.reduce((s,k)=>s+G(k),0)}});
   const lead=S[0].g===S[1].g?-1:S[0].g>S[1].g?0:1;
-  $('vs').innerHTML=P.map((p,j)=>`<div class="p"><div class="gt">${esc(p.name)}${lead===j?crown:''}</div><div class="st"><div><div class="big">${S[j].n} / 55</div><div class="lbl">succès</div></div><div><div class="big">${S[j].g} / 1000</div><div class="lbl">Gamerscore</div></div><div><div class="big">${Math.round(S[j].n/55*100)} %</div><div class="lbl">progression</div></div></div><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></div>`).join('<div class="x" aria-hidden="true">VS</div>');
+  $('vs').innerHTML=P.map((p,j)=>`<article class="card" aria-label="Carte de ${esc(p.name)}"><div class="ph">${esc(p.name[0]||'?')}${p.pic?`<img src="${esc(p.pic)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="tm">GTA VI</span><div class="nm">${esc(p.name)}${lead===j?crown:''}</div></div><dl><div><dt>Succès</dt><dd>${S[j].n} / 55</dd></div><div><dt>Gamerscore</dt><dd>${S[j].g} / 1000</dd></div><div><dt>Progression</dt><dd>${Math.round(S[j].n/55*100)} %</dd></div></dl><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></article>`).join('<div class="x" aria-hidden="true">VS</div>');
   P.forEach((p,j)=>{document.querySelector(`[data-f=g${j}]`).textContent=p.name+' obtenu';document.querySelector(`[data-f=m${j}]`).textContent=p.name+' manquant'});
   $('empty').style.display=shown?'none':'block';
   document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));
@@ -256,7 +262,7 @@ async function xbox(){
   try{
     const r=await fetch('xbox.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const x=await r.json();
-    (x.players||[]).slice(0,2).forEach((p,j)=>{const at={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn(n);if(k)at[k]=d||''});P[j]={name:p.gamertag||P[j].name,at}});
+    (x.players||[]).slice(0,2).forEach((p,j)=>{const at={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn(n);if(k)at[k]=d||''});P[j]={name:p.gamertag||P[j].name,pic:p.pic,at}});
     upd();
     $('xsync').textContent=`Synchro Xbox automatique toutes les 5 min environ · dernier changement il y a ${ago(x.updated)}.`;
   }catch(e){$('xsync').textContent='Progression Xbox indisponible pour le moment.'}

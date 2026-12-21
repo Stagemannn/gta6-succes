@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T20:21:45.646Z",
+  "updated": "2026-12-21T21:15:48.506Z",
   "title": "Grand Theft Auto VI",
   "titleId": "2035456122",
   "total": 55,
@@ -77,12 +77,25 @@
         "Treat Yo Self": "2026-11-24T20:13:30.6730000Z",
         "Little Boxes": "2026-12-01T16:53:05.2730000Z",
         "On the Spot": "2026-11-29T17:25:50.1470000Z"
+      },
+      "prog": {
+        "A Long Road": 74,
+        "Cunning Stunts": 4,
+        "Master of None": 44,
+        "Earn Cash, Not Kudos": 10,
+        "Strangers & Freaks": 87,
+        "You WAiNKer!": 21,
+        "One Last Thing": 46,
+        "Maximum Withdrawal": 20,
+        "The Goodtime State": 65,
+        "Actions Speak Louder": 87
       }
     },
     {
       "gamertag": "BlackT8",
       "pic": "https://images-eds-ssl.xboxlive.com/image?url=7OTVnZUMVj4OV2zUUGecWvn3U00nQQLfK7_kwpANoggl4i98Tettx3OGu15kqsxFCF2SFbcCIKKaN7xxfhqxMAzfQeJb3kSfJeX.BsT4VdQ-&format=png&w=424&h=424",
-      "got": {}
+      "got": {},
+      "prog": {}
     }
   ]
 }

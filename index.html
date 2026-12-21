@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Duel Stageman contre BlackT8 sur les 55 succès Xbox de Grand Theft Auto VI, en français, secrets compris. Progression lue automatiquement sur Xbox, Gamerscore et pourcentage de chaque joueur, qui a débloqué quoi en premier, astuces « Comment débloquer », recherche, filtres et liste de suivi. Ambiance coucher de soleil façon Vice City.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/pricedown" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff7f2,#170b1f);--card:light-dark(#fff,#24122f);--ink:light-dark(#1d0f24,#fbeef5);--mute:light-dark(#6b5873,#c4aecd);--line:light-dark(#f0dbe4,#3a2148);--pink:#ff2e88;--sun:#ff9a3c;--sea:#00b3b0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -91,6 +92,11 @@ body.embedded .views{max-width:none;padding:8px 16px}
   main{padding:12px}li .h{gap:10px;padding:12px}.gs{font-size:20px}
   .embed iframe{height:calc(100dvh - 96px)}
 }
+/* police façon GTA (Pricedown, Typodermic) pour tout l'en-tête */
+header,header *{font-family:'Pricedown Bl',Anton,Impact,sans-serif!important;letter-spacing:.5px}
+header p{font-size:21px;letter-spacing:1px}#vs .lbl{font-size:17px;letter-spacing:1px}#xsync{font-size:18px!important}
+@media(max-width:640px){header p{font-size:18px}#vs .lbl{font-size:15px}#xsync{font-size:16px!important}}
+.crown{display:inline-block;width:1em;height:1em;margin-left:8px;vertical-align:-.05em;color:#ffd166}
 @media(prefers-reduced-motion:reduce){.bar span,summary::before{transition:none}}
 </style>
 </head>
@@ -219,8 +225,10 @@ function upd(){
     li.classList.toggle('got',x&&y);$('v'+k).innerHTML=badges(k);
     const vis=(f==='all'||(f==='g0'&&x)||(f==='g1'&&y)||(f==='m0'&&!x)||(f==='m1'&&!y)||(f==='none'&&!x&&!y))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
     li.hidden=!vis;if(vis)shown++});
+  const crown='<svg class="crown" viewBox="0 0 24 24" role="img" aria-label="En tête"><title>En tête</title><path fill="currentColor" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg>';
   const S=P.map(p=>{const ks=Object.keys(p.at);return{n:ks.length,g:ks.reduce((s,k)=>s+G(k),0)}});
-  $('vs').innerHTML=P.map((p,j)=>`<div class="p"><div class="gt">${esc(p.name)}</div><div class="st"><div><div class="big">${S[j].n} / 55</div><div class="lbl">succès</div></div><div><div class="big">${S[j].g} / 1000</div><div class="lbl">Gamerscore</div></div><div><div class="big">${Math.round(S[j].n/55*100)} %</div><div class="lbl">progression</div></div></div><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></div>`).join('<div class="x" aria-hidden="true">VS</div>');
+  const lead=S[0].g===S[1].g?-1:S[0].g>S[1].g?0:1;
+  $('vs').innerHTML=P.map((p,j)=>`<div class="p"><div class="gt">${esc(p.name)}${lead===j?crown:''}</div><div class="st"><div><div class="big">${S[j].n} / 55</div><div class="lbl">succès</div></div><div><div class="big">${S[j].g} / 1000</div><div class="lbl">Gamerscore</div></div><div><div class="big">${Math.round(S[j].n/55*100)} %</div><div class="lbl">progression</div></div></div><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></div>`).join('<div class="x" aria-hidden="true">VS</div>');
   P.forEach((p,j)=>{document.querySelector(`[data-f=g${j}]`).textContent=p.name+' obtenu';document.querySelector(`[data-f=m${j}]`).textContent=p.name+' manquant'});
   $('empty').style.display=shown?'none':'block';
   document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));

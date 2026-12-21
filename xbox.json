@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T21:15:48.506Z",
+  "updated": "2026-12-21T22:37:29.841Z",
   "title": "Grand Theft Auto VI",
   "titleId": "2035456122",
   "total": 55,
@@ -93,9 +93,53 @@
     },
     {
       "gamertag": "BlackT8",
-      "pic": "https://images-eds-ssl.xboxlive.com/image?url=7OTVnZUMVj4OV2zUUGecWvn3U00nQQLfK7_kwpANoggl4i98Tettx3OGu15kqsxFCF2SFbcCIKKaN7xxfhqxMAzfQeJb3kSfJeX.BsT4VdQ-&format=png&w=424&h=424",
-      "got": {},
-      "prog": {}
+      "pic": "https://images-eds-ssl.xboxlive.com/image?url=8Oaj9Ryq1G1_p3lLnXlsaZgGzAie6Mnu24_PawYuDYIoH77pJ.X5Z.MqQPibUVTcS9jr0n8i7LY1tL3U7AiafTufbtDopTJycJ6Xcyb6S04evDnL0jfL0T2qIo9_Xv6W&format=png&w=424&h=424",
+      "got": {
+        "Just Like Paradise": "2026-11-18T12:12:38.8030000Z",
+        "Paradise Lost": "2026-11-19T13:06:57.3000000Z",
+        "T**s Ass Drug Money": "2026-11-21T13:05:28.0660000Z",
+        "Vice City, Baby!": "2026-12-06T19:18:20.4970000Z",
+        "Top Of The World, Ma": "2026-12-16T23:53:57.6230000Z",
+        "You Gotta Know When to Get Off": "2026-12-17T13:56:28.5430000Z",
+        "Trust": "2026-11-19T22:55:59.6370000Z",
+        "Break the Bank": "2026-12-06T18:31:58.7830000Z",
+        "Family Matters": "2026-12-13T13:17:41.0470000Z",
+        "DWNFALL": "2026-12-15T16:38:30.2670000Z",
+        "Hi-Jacked": "2026-12-16T11:18:21.4370000Z",
+        "Snow Storm": "2026-12-17T11:36:32.9430000Z",
+        "Baited My Tackle": "2026-11-18T20:46:30.6100000Z",
+        "Road to Rehabilitation": "2026-11-29T17:33:47.3870000Z",
+        "This Was No Boat Accident": "2026-11-28T10:53:59.5000000Z",
+        "The Lone Rider": "2026-12-06T09:51:36.1900000Z",
+        "Strangers & Freaks": "2026-12-09T13:04:35.2870000Z",
+        "Supply & Demand": "2026-12-09T19:58:30.9130000Z",
+        "Spin On This!": "2026-12-05T17:03:49.7300000Z",
+        "Fair Game": "2026-12-15T13:38:59.5000000Z",
+        "Hot Together": "2026-12-16T12:12:25.5530000Z",
+        "Retail Therapy": "2026-12-07T18:15:00.3330000Z",
+        "Whip It Good": "2026-11-20T11:55:26.1070000Z",
+        "Maximum Withdrawal": "2026-12-17T17:27:48.9970000Z",
+        "Pest Control": "2026-12-05T12:18:32.1330000Z",
+        "Let’s Go Bowling": "2026-11-21T13:05:27.4250000Z",
+        "Personal Best": "2026-12-05T16:25:50.3030000Z",
+        "Actions Speak Louder": "2026-12-12T14:40:39.2730000Z",
+        "Bad Luck, I Guess": "2026-12-04T17:10:05.9870000Z",
+        "The Truth Is Out There": "2026-11-25T19:45:59.1330000Z",
+        "Dime on the Dollar": "2026-12-07T20:06:11.6270000Z",
+        "Treat Yo Self": "2026-11-22T21:26:45.4100000Z",
+        "Little Boxes": "2026-11-29T12:12:06.5030000Z",
+        "On the Spot": "2026-11-29T12:34:17.2230000Z"
+      },
+      "prog": {
+        "A Long Road": 82,
+        "Cunning Stunts": 6,
+        "Master of None": 77,
+        "Earn Cash, Not Kudos": 60,
+        "Positive Mental Attitude": 61,
+        "You WAiNKer!": 9,
+        "One Last Thing": 46,
+        "The Goodtime State": 71
+      }
     }
   ]
 }

@@ -86,6 +86,7 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 #xsync{font-size:13px;margin:12px 0 0;opacity:.95}
 .vsb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .vsb span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
+.vsb .pr{border-color:var(--sea);color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--sea) 35%,transparent) var(--p),transparent var(--p))}
 .vsb .ok{border-color:var(--sea);color:var(--sea)}.vsb .first{background:var(--pink);border-color:var(--pink);color:#fff}
 .fl{display:flex;flex-wrap:wrap;gap:8px}
 .embed iframe{display:block;width:100%;height:calc(100dvh - 104px);border:0;background:var(--card)}
@@ -223,7 +224,8 @@ const day=d=>d?new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-di
 const pinSvg='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15 2l7 7-2 1-4 4 1 5-2 2-4-4-6 6-1-1 6-6-4-4 2-2 5 1 4-4z"/></svg>';
 $('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><div class="h"><span><span class="n">${esc(a[0])}</span>${a[3]?'<span class="tag">Secret</span>':''}<br><span class="en">Sur Xbox en anglais : ${esc(a[4])}</span><br><span class="d">${esc(a[1])}</span><span class="vsb" id="v${id(i)}"></span></span><span class="gs">${a[2]}<small> G</small></span><button type="button" class="pin" data-pin="${id(i)}" aria-pressed="false" aria-label="Épingler « ${esc(a[0])} » dans la liste de suivi" title="Épingler dans la liste de suivi">${pinSvg}</button></div><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p>${tomap(i)}</details></li>`).join('');
 const badges=k=>{const d=[P[0].at[k],P[1].at[k]],first=d[0]&&d[1]?(d[0]<d[1]?0:1):-1;
-  return P.map((p,j)=>`<span class="${has(j,k)?'ok':''}${first===j?' first':''}">${esc(p.name)} ${has(j,k)?'✓'+(d[j]?' '+day(d[j]):''):'—'}${first===j?' · 1er':''}</span>`).join('')};
+  return P.map((p,j)=>{const pc=!has(j,k)&&p.pr?.[k];
+    return pc?`<span class="pr" style="--p:${pc}%" title="${esc(p.name)} : ${pc} % de progression">${esc(p.name)} ${pc} %</span>`:`<span class="${has(j,k)?'ok':''}${first===j?' first':''}">${esc(p.name)} ${has(j,k)?'✓'+(d[j]?' '+day(d[j]):''):'—'}${first===j?' · 1er':''}</span>`}).join('')};
 function upd(){
   let shown=0;
   A.forEach((a,i)=>{const k=id(i),x=has(0,k),y=has(1,k),li=$('r'+k);
@@ -261,7 +263,7 @@ async function xbox(){
   try{
     const r=await fetch('xbox.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const x=await r.json();
-    (x.players||[]).slice(0,2).forEach((p,j)=>{const at={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn(n);if(k)at[k]=d||''});P[j]={name:p.gamertag||P[j].name,pic:p.pic,at}});
+    (x.players||[]).slice(0,2).forEach((p,j)=>{const at={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn(n);if(k)at[k]=d||''});const pr={};Object.entries(p.prog||{}).forEach(([n,v])=>{const k=byEn(n);if(k)pr[k]=v});P[j]={name:p.gamertag||P[j].name,pic:p.pic,at,pr}});
     upd();
     $('xsync').textContent=`Synchro Xbox automatique toutes les 5 min environ · dernier changement il y a ${ago(x.updated)}.`;
   }catch(e){$('xsync').textContent='Progression Xbox indisponible pour le moment.'}

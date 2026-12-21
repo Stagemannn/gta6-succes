@@ -28,19 +28,26 @@ const me = (await api('/v2/account')).profileUsers?.[0];
 const myXuid = th.xuid || me?.id;
 if (!myXuid) throw new Error('XUID introuvable');
 
-// { "Nom du succès": "date ISO de déblocage" }
+// got = { "Nom du succès": "date ISO de déblocage" }, prog = { "Nom du succès": % d'avancement } pour les succès en cours
 async function achievements(xuid) {
   const res = await api(`/v2/achievements/player/${xuid}/${game.titleId}`);
   const list = Array.isArray(res) ? res : res.achievements || [];
   const got = {};
-  for (const a of list) if (a.progressState === 'Achieved') got[a.name] = a.progression?.timeUnlocked || null;
-  return { total: list.length, got };
+  const prog = {};
+  for (const a of list) {
+    if (a.progressState === 'Achieved') got[a.name] = a.progression?.timeUnlocked || null;
+    else if (a.progressState === 'InProgress') {
+      const r = a.progression?.requirements?.[0], pct = r && +r.target > 0 ? Math.floor(+r.current / +r.target * 100) : 0;
+      if (pct > 0) prog[a.name] = Math.min(pct, 99);
+    }
+  }
+  return { total: list.length, got, prog };
 }
 
 const mine = await achievements(myXuid);
 const myName = process.env.ME_NAME || setting(me, 'Gamertag') || 'Joueur 1';
 // OpenXBL renvoie parfois un profil vide : on garde alors l'image du passage précédent
-const players = [{ gamertag: myName, me: true, pic: pic(me) || fixPic(before(myName)?.pic), got: mine.got }];
+const players = [{ gamertag: myName, me: true, pic: pic(me) || fixPic(before(myName)?.pic), got: mine.got, prog: mine.prog }];
 for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
   try {
     const prof = (await api('/v2/friends/search?gt=' + encodeURIComponent(gt))).profileUsers?.[0];
@@ -48,7 +55,7 @@ for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).
     if (!xuid) throw new Error('gamertag introuvable');
     const his = await achievements(xuid);
     if (!his.total) console.error(`${gt} : Xbox ne renvoie aucun succès GTA 6 (jeu jamais lancé ou succès masqués par ses paramètres de confidentialité)`);
-    players.push({ gamertag: gt, pic: pic(prof) || fixPic(before(gt)?.pic), got: his.got });
+    players.push({ gamertag: gt, pic: pic(prof) || fixPic(before(gt)?.pic), got: his.got, prog: his.prog });
   } catch (e) {
     // profil privé ou gamertag faux : on garde la synchro des autres joueurs
     console.error(`${gt} : ${e.message.split(' {')[0]}`);

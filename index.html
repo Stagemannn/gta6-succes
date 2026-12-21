@@ -71,11 +71,10 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 .tomap{text-decoration:none;display:inline-flex;margin:0 8px 12px 0;font:600 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--sea);background:transparent;color:var(--sea);cursor:pointer;align-items:center}
 #vs{margin-top:22px;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
 #vs .p{background:rgba(255,255,255,.15);border-radius:14px;padding:14px 16px}
-#vs .p.lead{background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 2px #fff}
-#vs .gt{font:400 26px/1.1 Anton,Impact,sans-serif;overflow-wrap:anywhere}#vs .ld{font:600 13px Inter,sans-serif;opacity:.95}
+#vs .gt{font:400 26px/1.1 Anton,Impact,sans-serif;overflow-wrap:anywhere}
 #vs .st{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px}#vs .big{font-size:clamp(26px,4.4vw,36px)}
 #vs .x{font:400 30px Anton,Impact,sans-serif}#vs .bar{margin-top:12px}
-@media(max-width:640px){#vs{gap:6px;margin-top:14px}#vs .p{padding:10px 12px}#vs .gt{font-size:20px}#vs .ld{font-size:12px}#vs .st{flex-direction:column;gap:2px;margin-top:4px}#vs .big{font-size:22px}#vs .lbl{font-size:12px}#vs .x{font-size:18px}#vs .bar{margin-top:8px;height:8px}header p{font-size:15px}}
+@media(max-width:640px){#vs{gap:6px;margin-top:14px}#vs .p{padding:10px 12px}#vs .gt{font-size:20px}#vs .st{flex-direction:column;gap:2px;margin-top:4px}#vs .big{font-size:22px}#vs .lbl{font-size:12px}#vs .x{font-size:18px}#vs .bar{margin-top:8px;height:8px}header p{font-size:15px}}
 #xsync{font-size:13px;margin:12px 0 0;opacity:.95}
 .vsb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .vsb span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
@@ -221,8 +220,7 @@ function upd(){
     const vis=(f==='all'||(f==='g0'&&x)||(f==='g1'&&y)||(f==='m0'&&!x)||(f==='m1'&&!y)||(f==='none'&&!x&&!y))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
     li.hidden=!vis;if(vis)shown++});
   const S=P.map(p=>{const ks=Object.keys(p.at);return{n:ks.length,g:ks.reduce((s,k)=>s+G(k),0)}});
-  const lead=S[0].g===S[1].g?-1:S[0].g>S[1].g?0:1;
-  $('vs').innerHTML=P.map((p,j)=>`<div class="p${lead===j?' lead':''}"><div class="gt">${esc(p.name)}</div><div class="ld">${lead===j?'En tête':'&nbsp;'}</div><div class="st"><div><div class="big">${S[j].n} / 55</div><div class="lbl">succès</div></div><div><div class="big">${S[j].g} / 1000</div><div class="lbl">Gamerscore</div></div><div><div class="big">${Math.round(S[j].n/55*100)} %</div><div class="lbl">progression</div></div></div><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></div>`).join('<div class="x" aria-hidden="true">VS</div>');
+  $('vs').innerHTML=P.map((p,j)=>`<div class="p"><div class="gt">${esc(p.name)}</div><div class="st"><div><div class="big">${S[j].n} / 55</div><div class="lbl">succès</div></div><div><div class="big">${S[j].g} / 1000</div><div class="lbl">Gamerscore</div></div><div><div class="big">${Math.round(S[j].n/55*100)} %</div><div class="lbl">progression</div></div></div><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></div>`).join('<div class="x" aria-hidden="true">VS</div>');
   P.forEach((p,j)=>{document.querySelector(`[data-f=g${j}]`).textContent=p.name+' obtenu';document.querySelector(`[data-f=m${j}]`).textContent=p.name+' manquant'});
   $('empty').style.display=shown?'none':'block';
   document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));

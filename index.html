@@ -106,12 +106,12 @@ body.embedded .views{max-width:none;padding:8px 16px}
 <div class="tools"><div class="w">
 <input type="search" id="q" placeholder="Rechercher un succès…" aria-label="Rechercher un succès">
 <div class="fl" role="group" aria-label="Filtres">
-<button type="button" data-f="all" aria-pressed="true">Tous</button>
-<button type="button" data-f="secret" aria-pressed="false">Secrets</button>
-<button type="button" data-f="both" aria-pressed="false">Les deux</button>
-<button type="button" data-f="p0" aria-pressed="false">Stageman seul</button>
-<button type="button" data-f="p1" aria-pressed="false">BlackT8 seul</button>
-<button type="button" data-f="none" aria-pressed="false">Personne</button>
+<button type="button" data-f="all" aria-pressed="true">Tous les succès</button>
+<button type="button" data-f="g0" aria-pressed="false">Stageman obtenu</button>
+<button type="button" data-f="g1" aria-pressed="false">BlackT8 obtenu</button>
+<button type="button" data-f="m0" aria-pressed="false">Stageman manquant</button>
+<button type="button" data-f="m1" aria-pressed="false">BlackT8 manquant</button>
+<button type="button" data-f="none" aria-pressed="false">Personne n'a obtenu</button>
 </div>
 </div></div>
 <main id="succes"><div class="cols"><div><ul id="list"></ul><p id="empty">Aucun succès ne correspond.</p></div>
@@ -219,13 +219,13 @@ function upd(){
   A.forEach((a,i)=>{const k=id(i),x=has(0,k),y=has(1,k),li=$('r'+k);
     const cat=x&&y?'both':x?'p0':y?'p1':'none';c[cat]++;
     li.classList.toggle('got',x&&y);$('v'+k).innerHTML=badges(k);
-    const vis=(f==='all'||f===cat||(f==='secret'&&a[3]))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
+    const vis=(f==='all'||(f==='g0'&&x)||(f==='g1'&&y)||(f==='m0'&&!x)||(f==='m1'&&!y)||(f==='none'&&!x&&!y))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
     li.hidden=!vis;if(vis)shown++});
   const S=P.map(p=>{const ks=Object.keys(p.at);return{n:ks.length,g:ks.reduce((s,k)=>s+G(k),0)}});
   const lead=S[0].g===S[1].g?-1:S[0].g>S[1].g?0:1;
   $('vs').innerHTML=P.map((p,j)=>`<div class="p${lead===j?' lead':''}"><div class="gt">${esc(p.name)}</div><div class="ld">${lead===j?'En tête':'&nbsp;'}</div><div class="st"><div><div class="big">${S[j].n} / 55</div><div class="lbl">succès</div></div><div><div class="big">${S[j].g} / 1000</div><div class="lbl">Gamerscore</div></div><div><div class="big">${Math.round(S[j].n/55*100)} %</div><div class="lbl">progression</div></div></div><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></div>`).join('<div class="x" aria-hidden="true">VS</div>');
   $('vsl').textContent=(lead<0?'Égalité au Gamerscore.':`${P[lead].name} mène de ${Math.abs(S[0].g-S[1].g)} G.`)+` Les deux : ${c.both} · ${P[0].name} seul : ${c.p0} · ${P[1].name} seul : ${c.p1} · personne : ${c.none}.`;
-  document.querySelector('[data-f=p0]').textContent=P[0].name+' seul';document.querySelector('[data-f=p1]').textContent=P[1].name+' seul';
+  P.forEach((p,j)=>{document.querySelector(`[data-f=g${j}]`).textContent=p.name+' obtenu';document.querySelector(`[data-f=m${j}]`).textContent=p.name+' manquant'});
   $('empty').style.display=shown?'none':'block';
   document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));
   const L=A.map((a,i)=>[a,i]).filter(([,i])=>pins.has(id(i)));

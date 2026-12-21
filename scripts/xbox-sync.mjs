@@ -14,7 +14,7 @@ const titles = th.titles || [];
 const game = process.env.XBOX_TITLE_ID
   ? { titleId: process.env.XBOX_TITLE_ID, name: 'GTA 6' }
   : titles.find(t => /grand theft auto vi\b|gta vi\b|gta 6/i.test(t.name || ''));
-if (!game) { console.error('GTA 6 introuvable dans ton historique de jeux. Titres vus :', titles.slice(0, 10).map(t => t.name)); process.exit(1); }
+if (!game) { console.error('GTA 6 introuvable dans ton historique de jeux. Titres vus :', titles.slice(0, 10).map(t => t.name)); console.error('Réponse /v2/titles :', JSON.stringify(th).slice(0, 1500)); process.exit(1); }
 const xuid = th.xuid || (await api('/v2/account')).profileUsers?.[0]?.id;
 if (!xuid) throw new Error('XUID introuvable');
 

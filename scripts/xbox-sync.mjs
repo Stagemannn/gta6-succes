@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const KEY = process.env.OPENXBL_KEY;
-if (!KEY) { console.error('Secret OPENXBL_KEY manquant.'); process.exit(1); }
+if (!KEY) { console.log('Secret OPENXBL_KEY pas encore enregistré : rien à faire.'); process.exit(0); }
 const api = async p => {
   const r = await fetch('https://api.xbl.io' + p, { headers: { 'X-Authorization': KEY, Accept: 'application/json' } });
   if (!r.ok) throw new Error(`${p} -> HTTP ${r.status} ${await r.text()}`);

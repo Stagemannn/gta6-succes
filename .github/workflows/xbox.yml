@@ -1,0 +1,28 @@
+name: Synchro Xbox
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # GitHub peut retarder ces lancements de plusieurs minutes
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: xbox-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/xbox-sync.mjs
+        env:
+          OPENXBL_KEY: ${{ secrets.OPENXBL_KEY }}
+          XBOX_TITLE_ID: ${{ vars.XBOX_TITLE_ID }}
+      - name: Enregistrer xbox.json
+        run: |
+          git add xbox.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Synchro Xbox"
+          git push

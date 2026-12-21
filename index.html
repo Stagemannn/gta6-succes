@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Succès GTA 6</title>
+<meta name="claude:search" content="Suivi personnel des 55 succès Xbox de Grand Theft Auto VI en français, secrets compris. On coche les succès obtenus, on déplie « Comment débloquer » pour lire une astuce, et la page compte la progression et le Gamerscore cumulé, avec recherche et filtres, avec un lien vers une carte interactive de Leonida. Ambiance coucher de soleil rose et orange façon Vice City. Checklist, tracker de succès, liste de trophées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#170b1f);--card:light-dark(#fff,#24122f);--ink:light-dark(#1d0f24,#fbeef5);--mute:light-dark(#6b5873,#c4aecd);--line:light-dark(#f0dbe4,#3a2148);--pink:#ff2e88;--sun:#ff9a3c;--sea:#00b3b0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(180deg,#2a0f3d 0%,#b5179e 45%,#ff5e62 75%,#ff9a3c 100%);color:#fff;padding:40px 16px 28px}
+.w{max-width:1000px;margin:0 auto}
+h1{font:400 clamp(34px,7vw,52px)/1.05 Anton,Impact,sans-serif;margin:0 0 6px;letter-spacing:.5px}
+header p{margin:0;opacity:.92}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px;align-items:end}
+.big{font:400 clamp(34px,6vw,48px)/1 Anton,Impact,sans-serif}
+.lbl{font-size:14px;opacity:.9}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:18px;overflow:hidden}
+.bar span{display:block;height:100%;background:#fff;border-radius:6px;width:0;transition:width .3s}
+#sync,#xsync{font-size:13px;margin-top:10px;opacity:.9}#xsync{margin-top:4px}
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.tools .w{display:flex;flex-wrap:wrap;gap:8px}
+input[type=search]{flex:1 1 220px;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.tools button{font:600 14px Inter,sans-serif;padding:0 14px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+main{padding:16px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li label{display:grid;grid-template-columns:28px 1fr auto 44px;gap:12px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+li input{width:24px;height:24px;accent-color:var(--pink);margin:0}
+li.got label{border-color:var(--pink)}
+li details{margin-top:-1px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:0 14px}
+li label:has(+details){border-radius:12px 12px 0 0}
+li.got details{border-color:var(--pink)}
+summary{cursor:pointer;font-weight:600;color:var(--pink);min-height:44px;display:flex;align-items:center;gap:6px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details p{margin:0 0 14px;font-size:15px}
+.en{font-size:13px;color:var(--mute);font-style:italic}
+li.got .n{text-decoration:line-through;text-decoration-color:var(--pink)}
+.n{font-weight:700}
+.d{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:9px;background:var(--sea);color:#fff;margin-left:6px;vertical-align:2px}
+.gs{font:400 22px/1 Anton,Impact,sans-serif;color:var(--pink);text-align:right;white-space:nowrap}
+.gs small{font:600 12px Inter,sans-serif;color:var(--mute)}
+#empty{color:var(--mute);padding:20px 0;display:none}
+footer{border-top:1px solid var(--line);padding:20px 16px 40px;color:var(--mute);font-size:14px}
+footer a{color:var(--pink)}
+footer ul{display:block;padding-left:18px;list-style:disc}
+
+.views{display:flex;flex-wrap:wrap;gap:8px;max-width:1000px;margin:0 auto;padding:14px 16px 0}
+.views a{font:600 15px Inter,sans-serif;padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.views a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+#suivi{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:calc(100vh - 100px);overflow:auto}
+#suivi h2{font:400 24px/1.1 Anton,Impact,sans-serif;margin:0 0 4px}
+#suivi .pi{border-top:1px solid var(--line);padding:10px 0}
+#suivi .pi label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:0;border:0;background:none;border-radius:0}
+#suivi .pi details{border:0;padding:0;margin:0;background:none}
+#suivi .pi .d{display:block;margin:4px 0 0 34px}
+#suivi .pi .row{display:flex;gap:14px;margin-left:34px}
+#suivi .pi.got .n{text-decoration:line-through;text-decoration-color:var(--pink)}
+.pin{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+.pin[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}#suivi{position:static;order:-1;max-height:none}}
+.note{font-size:13px;color:var(--mute);margin:0}
+.lnk{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--pink);cursor:pointer;padding:6px 0;min-height:36px;text-align:left}
+.tomap{text-decoration:none;display:inline-flex;margin:0 8px 12px 0;font:600 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--sea);background:transparent;color:var(--sea);cursor:pointer;align-items:center}
+@media(prefers-reduced-motion:reduce){.bar span,summary::before{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Succès GTA 6</h1>
+<p>Mon suivi des succès Xbox de Grand Theft Auto VI, secrets révélés.</p>
+<div class="stats">
+<div><div class="big" id="cnt">0 / 55</div><div class="lbl">succès obtenus</div></div>
+<div><div class="big" id="gsc">0 / 1000</div><div class="lbl">Gamerscore cumulé</div></div>
+<div><div class="big" id="pct">0 %</div><div class="lbl">progression</div></div>
+</div>
+<div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="55" aria-valuenow="0" id="bar"><span></span></div>
+<div id="sync">Chargement de la sauvegarde…</div><div id="xsync" hidden></div>
+</div></header>
+<nav class="views" aria-label="Vues"><a href="#" aria-current="page">Succès</a><a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Carte interactive (IGN) ↗</a><a href="https://gtafits.com" target="_blank" rel="noopener">GTA Fits ↗</a></nav>
+<div class="tools"><div class="w">
+<input type="search" id="q" placeholder="Rechercher un succès…" aria-label="Rechercher un succès">
+<button type="button" data-f="all" aria-pressed="true">Tous</button>
+<button type="button" data-f="todo" aria-pressed="false">Restants</button>
+<button type="button" data-f="got" aria-pressed="false">Obtenus</button>
+<button type="button" data-f="secret" aria-pressed="false">Secrets</button>
+</div></div>
+<main id="succes"><div class="cols"><div><ul id="list"></ul><p id="empty">Aucun succès ne correspond.</p></div>
+<aside id="suivi" aria-label="Liste de suivi"><h2>Liste de suivi</h2><p class="note" id="pinc"></p><div id="pins"></div></aside></div></main>
+<footer><div class="w">
+<p><strong>Sources</strong>, consultées le 21/12/2026 :</p>
+<ul>
+<li>Liste, Gamerscore et succès secrets : <a href="https://www.trueachievements.com/game/Grand-Theft-Auto-VI/achievements">TrueAchievements</a> (55 succès, 1000 G, 28 secrets).</li>
+<li>Noms et descriptions en français : <a href="https://gamewave.fr/gta-6/gta-6-la-liste-complete-des-succes-et-trophees/">Gamewave</a>.</li>
+<li>Astuces « Comment débloquer » : résumées d'après le <a href="https://www.gtabase.com/fr/articles/gta-6/liste-des-succes-et-trophees-de-gta-6-sur-ps5-et-xbox-series-xs">guide des succès de GTABase</a> (mis à jour le 09/12/2026), complétées par quelques guides de TrueAchievements.</li>
+</ul>
+<p><strong>À savoir :</strong></p>
+<ul>
+<li>Carte : lien vers la <a href="https://www.ign.com/maps/gta-6/leonida">carte interactive d'IGN</a>, qui s'ouvre dans un nouvel onglet.</li>
+<li>Grand Theft Auto, ses noms et ses lieux appartiennent à Rockstar Games et Take-Two Interactive. Ce suivi personnel n'a aucun lien officiel avec eux.</li>
+<li>Liste complète d'après la source (55 succès, total 1000 G vérifié). Pas recoupée directement avec l'application Xbox.</li>
+<li>Les noms français viennent de Gamewave et n'ont pas été comparés à une console Xbox en français : ils peuvent différer légèrement. Le nom anglais est affiché sous chaque succès.</li>
+<li>« N****s, cul et argent sale » / « T**s Ass Drug Money » : le nom est censuré par les deux sources, le nom exact n'a pas pu être vérifié.</li>
+<li>Certains chiffres des astuces varient selon les guides (nombre de trésors de Kenton, de voitures pour Randy, de méditations) : j'ai suivi GTABase.</li>
+<li>« C'est le prix de Vice City » vaut 0 G sur Xbox (succès final, obtenu après tous les autres).</li>
+<li>Vos cases cochées sont enregistrées dans votre espace privé de cette page (repli sur ce navigateur si la sauvegarde en ligne est indisponible).</li>
+</ul>
+</div></footer>
+<script>
+{
+// [nom FR, description FR, gamerscore, secret, nom Xbox EN, astuce] — ordre de TrueAchievements; l'index donne l'id stable (a01…a55), ne pas réordonner
+const A=[
+["Un goût de paradis","Terminez Partie de pêche.",5,1,"Just Like Paradise","Mission d'histoire tout au début du chapitre 1, juste après le prologue. Impossible à rater."],
+["Paradis perdu","Terminez le chapitre 1.",20,1,"Paradise Lost","Se débloque quand vous lancez la première mission du chapitre 2 (« What's in the Bag? »). Impossible à rater."],
+["N****s, cul et argent sale","Terminez le chapitre 2.",20,1,"T**s Ass Drug Money","Tombe au début du chapitre 3, après la mission « Bienvenue à Vice City »."],
+["Vice City, baby !","Terminez le chapitre 3.",20,1,"Vice City, Baby!","Tombe après les deux premières missions du chapitre 4 (Ocean Beach puis Another Life)."],
+["Le top du top, Ma","Terminez le chapitre 4.",20,1,"Top Of The World, Ma","Fin du chapitre 4, en suivant l'histoire. Impossible à rater."],
+["Faut que tu saches quand descendre","Terminez la dernière mission.",50,1,"You Gotta Know When to Get Off","Dernière mission de l'histoire. Le jeu continue ensuite en mode libre : tous les autres succès restent faisables après le générique, et aucun ne dépend de la fin choisie."],
+["Tu me fais confiance ?","Terminez Course matinale.",10,1,"Trust","Mission d'histoire « Course matinale » (Breakfast Run), 8e mission du chapitre 2."],
+["Faire sauter la banque","Terminez le coup du cartel.",25,1,"Break the Bank","Braquage du cartel, mission d'histoire du chapitre 3. Les missions de préparation sont obligatoires, le résultat n'a pas d'importance pour le succès."],
+["La vie de famille","Terminez Jeu d'enfant.",15,1,"Family Matters","Mission d'histoire « Jeu d'enfant » (Child's Play) du chapitre 4 : le sauvetage du fils d'Andrés à la cimenterie."],
+["La chute de DWNPLY","Terminez Têtes d'affiche.",15,1,"DWNFALL","Mission d'histoire « Têtes d'affiche » (Headliners) du chapitre 4, la soirée au Club VYB."],
+["Détournement","Terminez Trafic aérien.",25,1,"Hi-Jacked","Mission d'histoire « Trafic aérien » (VCIA Takedown) du chapitre 4. Pensez à monter la relation Jason/Lucia avant « Making Gainz » : vous serez séparés un moment."],
+["Tempête de neige","Terminez Opération Savage Glory.",25,1,"Snow Storm","Grosse mission d'histoire du chapitre 5 (sabotage du pont, cargo, base des garde-côtes)."],
+["Une longue route","Terminez le jeu à 100 %.",100,0,"A Long Road","Le plus long (~100 h après l'histoire). La liste 100 % apparaît dans Progression > Statistiques après le générique, mais tout ce que vous avez fait avant compte. Obligatoire : tous les braquages (8 coffres de banque, 39 opérations de gangs), les découvertes sous-marines, tous les ors au stand de tir, toutes les courses de drones et les 15 cibles de Bret. Partiel : 100 missions optionnelles, 200 scans de véhicules, 100 études d'animaux, 15 méditations, 70 défis, 300 cascades, 100 scans WAiNK."],
+["Casse-cou jusqu'au bout","Effectuez 250 cascades.",40,0,"Cunning Stunts","250 cascades au choix parmi 397 : sauts, passages sous les ponts (les plus rapides à enchaîner en avion), vols en lame de couteau et base jumps. Compteur dans Progression > Activités > Cascades. Faites-en au moins une de chaque type si le succès ne tombe pas. Il en faudra 300 pour le 100 %."],
+["Touche-à-tout","Essayez chaque type d'activité au moins une fois.",20,0,"Master of None","Essayez les 9 activités : pêche, chasse, golf, tir, billard, basket (marquer un panier), jeu d'arcade, course et cascade. Progression > Activités montre ce qui manque. Si le succès bloque, faites aussi une course de drones Top Fun."],
+["Le Flingueur","Gagnez une médaille d'or dans tous les défis de stands de tir.",40,0,"The Shootist","42 médailles d'or réparties sur 12 stands, chaque niveau de difficulté compte. Les médailles sont partagées entre Jason et Lucia, et les stands font monter la jauge de concentration."],
+["Top Fun","Gagnez une course de drones Top Fun dans chaque lieu.",15,0,"Top Fun","Une victoire à chacune des 14 camionnettes Top Fun suffit. Le 100 % demande les 42 courses (il faut battre le temps de référence pour débloquer les parcours 2 et 3), autant tout faire en passant."],
+["L'argent, pas la reconnaissance","Remportez 20 courses différentes.",20,0,"Earn Cash, Not Kudos","20 courses différentes parmi 40. Gagner deux fois la même course ne compte qu'une fois."],
+["Joli coup de canne","Battez Cal dans un défi de pêche.",10,0,"Baited My Tackle","Après la mission « Feng Shui » (chapitre 1), Cal vous envoie un SMS et place une icône violette de pêche sur la carte. Faites ses quêtes de pêche puis battez-le à son défi."],
+["As du manche","Terminez une partie de jeu d'arcade.",10,0,"Stick Fiddler","N'importe quel jeu d'arcade : trois se jouent sur la télé à la maison, « Bang For Your Buck » sur les bornes (par exemple au bar The Rusty Anchor, à Key Lento). Finissez les trois niveaux."],
+["La route vers le rétablissement","Terminez la dernière mission pour Andy.",15,1,"Road to Rehabilitation","Avec Lucia seulement, à partir du chapitre 3 (Andy lui envoie une adresse à Belville). Enchaînez ses 5 missions dans l'ordre, la dernière donne le succès. Toujours disponibles après l'histoire."],
+["C'était pas un accident de bateau","Terminez la dernière mission pour Kenton.",15,1,"This Was No Boat Accident","Kenton (icône KR, Key Lento) vous embauche au chapitre 1 : plongez aux coffres marqués en violet et déterrez-les au détecteur de métaux. Il recontacte Jason plus tard pour la mission finale. Suivi : Progression > Collections > Trésors de Kenton."],
+["Cavalier seul","Terminez la dernière mission pour Billy.",15,1,"The Lone Rider","5 missions de Billy au Thrillbilly Mudclub (comté de Kelly), débloquées après « Pause café » au chapitre 2. La 5e, « Héros locaux », donne le succès."],
+["Inconnus et détraqués","Terminez 8 séries de missions pour des inconnus dans tout l'État de Leonida.",30,0,"Strangers & Freaks","Exactement 8 séries comptent, il les faut toutes : Kirk (Skunk Ape), Kyle, les touristes disparus d'Alvan, Yago, Pilot Pete, Dr Merle, Freddie et Papa Audacity. Moses, Tyrone, Yasmani, Andy, Billy et Eddie ne comptent pas. Ne traînez pas pour Yago : une de ses missions peut disparaître."],
+["L'offre et la demande","Terminez la dernière mission pour Randy.",20,1,"Supply & Demand","La liste de souhaits de Randy s'ouvre après la mission du cloneur de clés (chapitre 3). Livrez les voitures de sa liste à son garage (icône RK, ouest de Vice City) ; scannez avec WAiNK pour vérifier qu'elles y sont. Cherchez devant les hôtels de Vice Beach et Ocean Beach. Le succès tombe à la mission « Jour de livraison », pas à la dernière voiture."],
+["Spin On This !","Terminez la dernière mission pour Tyrone.",15,1,"Spin On This!","Jason seulement. Après « Here, Kitty Kitty » (chapitre 3), détruisez les labos de drogue de synthèse marqués en violet pour Tyrone. Sa dernière mission donne le succès."],
+["Faut rester positifs","Méditez dans chaque lieu à travers la Leonida.",10,0,"Positive Mental Attitude","Méditez jusqu'à 18 au compteur (méditer à deux compte double). Le dernier spot, sur le mont Kalaga, se fait avec Jason et Lucia ensemble, possible après « Pause café » (chapitre 2). Suivi : Progression > Collections > Exploration > Méditations."],
+["Go élan","Chassez un animal unique pour Bret.",15,1,"Fair Game","Les quêtes de chasse de Bret commencent après « Pause café » (chapitre 2), avec Jason. Un animal unique de ses trois derniers tableaux de cibles débloque le succès. Plus tôt : tuez un des 9 animaux uniques, photographiez la carcasse pour Bret et appelez-le. Il faut le tuer, pas seulement le photographier vivant."],
+["Cartes sur table","Assemblez 3 séries de cartes à collectionner.",30,0,"Don't Touch My Deck","3 séries complètes suffisent, pas les 18. La progression de chaque série est dans Progression > Collections."],
+["Coup de WAiNKeur","Utilisez WAiNK It dans 100 lieux.",30,0,"You WAiNKer!","Scannez 100 lieux avec l'appli WAiNK (maintenir la croix vers le haut, puis RB) : monuments, curiosités, sculptures, étiquettes… au choix."],
+["Une dernière chose","Terminez 50 défis.",5,0,"One Last Thing","50 défis sur 80 (Progression > Défis). Beaucoup se valident tout seuls en jouant ; il en faudra 70 pour le 100 %."],
+["Des étoiles plein les yeux","Perdez un indice de recherche de 4 étoiles avec votre partenaire et débarrassez-vous de l'alerte.",20,0,"Hot Together","Possible après « Pause café ». Appelez votre partenaire, montez à 4 étoiles et sortez de la zone de recherche. Le tunnel ferroviaire au nord d'Ambrosia (comté de Kelly) cache bien des hélicos. Les coffres de banque donnent toujours 4 étoiles : il tombe souvent là."],
+["Shopping thérapeutique","Braquez 3 magasins d'affilée avec votre partenaire sans perdre votre indice de recherche.",20,0,"Retail Therapy","Avec votre partenaire, braquez 3 boutiques à la suite tant que vous êtes recherchés. Prenez gilet, bombes collantes et soins. Les 3 bijouteries du nord de Vice City sont proches (après les missions de Yasmani, chapitre 3). Le succès peut mettre ~30 s ; sinon braquez-en une 4e."],
+["Ça roule","Découvrez 100 véhicules.",20,0,"Whip It Good","Scannez 100 modèles différents avec WAiNK, pas besoin de les conduire. Postez-vous près d'une route passante et scannez la circulation."],
+["Pro de la gâchette","Abattez 5 ennemis dans une seule utilisation de la concentration en combat.",10,0,"Gunslinger","Concentration = les deux sticks enfoncés en visant. Remplissez la jauge avant (manger, boire, douche), prenez un fusil d'assaut ou un pompe. Seuls les hommes de main de gangs comptent (pas les flics ni les civils). Les bikers d'Irons Building Supply à Ambrosia, vus depuis le toit, sont idéaux."],
+["Arrête-moi si tu peux","Effectuez un décollage non prévu à l'aéroport de Vice City.",10,1,"Catch Me If You Can","À l'aéroport VCIA, volez un avion de ligne accolé à une passerelle (pas un avion sur le tarmac), reculez, décollez et éloignez-vous d'environ 1 km. Les portes E3 et E4 sont les plus simples."],
+["Arrête ton char","C'est chaud un rhinocéros.",10,1,"Challenging Tank","Volez un char à la base aérienne Mile Zero (île du sud-ouest, comté de Mariana ; les chars sont au sud de la base) et éliminez des ennemis avec jusqu'au succès."],
+["Vol furtif","Dévalisez une bijouterie sans vous faire détecter.",10,0,"Sneakthief","Les missions de Yasmani (chapitre 3) donnent le pistolet à ressort. Ouvrez la porte arrière d'une bijouterie avec (pas en force, ça sonne), trouvez le code du coffre dans l'arrière-boutique et videz-le sans être vu. La bijouterie Richardson à Vice City convient bien."],
+["Plafond de retrait","Dévalisez 5 chambres fortes de banque et échappez-vous.",40,0,"Maximum Withdrawal","Les coffres s'ouvrent avec la mission optionnelle « That's Where The Money Is… » (chapitre 4). Suivez un fourgon jusqu'à sa banque et entrez pendant que le coffre est ouvert ; donnez un sac à votre partenaire. Toujours 4 étoiles : fuyez à moto puis changez de véhicule. 5 coffres sur 8 suffisent (8 pour le 100 %)."],
+["Coup classique de l'attaque éclair","Dévalisez un fourgon blindé et échappez-vous.",10,0,"A Classic Blitz Play","Un braquage de coffre de banque compte aussi, si vous semez la police. Sinon : bombe collante sur les portes arrière d'un fourgon blindé, ramassez l'argent et fuyez."],
+["L'État du Bonheur","Explorez toute la Leonida.",20,0,"The Goodtime State","Dissipez le brouillard sur toute la carte. Le plus rapide : survoler en avion chaque zone encore sombre."],
+["Lutte contre les nuisibles","Braquez une opération illégale appartenant à chacun des gangs.",20,0,"Pest Control","Une opération illégale (icône jaune) pour chacun des 9 gangs ; suivi dans Progression > Gangs. Il en faudra 39 pour le 100 %."],
+["Au début...","Prenez un cocktail avec vue sur Ocean Beach.",5,1,"In The Beginning…","Allez à l'Ocean View Rooftop Bar (Ocean Beach), commandez un Apple Martini et buvez-le debout près du bar."],
+["Capital mal acquis","Cassez tout pour sortir d'un showroom de véhicules dans un style classique.",5,1,"Capital Offense","Seule la Banshee bleue du showroom du sud de Vice City compte. Il faut le cloneur de clés (chapitre 3) pour la démarrer. Traversez la vitrine et continuez à rouler quelques secondes."],
+["On va au bowling","Faites un tabac au bowling de Kolt & Associates.",5,1,"Let’s Go Bowling","Le Kingpin Bowling de Port Gellhorn est une opération de gang (dès le chapitre 2). Volez la montre (bureau sud-est), le fusil Gutterball (table nord-est) et le coffre (couloir nord-est, avec des bombes collantes), puis semez la police."],
+["Record personnel","Un partenariat de poids.",5,1,"Personal Best","Montez la force de Jason et Lucia au maximum (menu pause > Jason & Lucia). Allez à la salle de sport avec votre partenaire : l'entraînement de l'un fait progresser l'autre. Possible aussi à la maison après l'histoire."],
+["Les actes sont plus forts","Décisions prises (pour le meilleur ou pour le pire).",5,1,"Actions Speak Louder","500 actions qui modifient votre profil criminel ; il vient en jouant. Activez les notifications de profil dans Paramètres > Interface pour suivre. Évitez le profil « Irrécupérable », il est définitif."],
+["Pas de bol, j'imagine","La deuxième fois, c'est la bonne.",5,1,"Bad Luck, I Guess","Après « Credit Check » (chapitre 3), retournez seule avec Lucia à l'agence de prêts sur salaire de Little Cuba. Neutralisez la sécurité, videz les 3 tiroirs et fuyez à pied : en voiture, ça ne compte pas."],
+["La vérité est ailleurs","C'était quoi ça ?",5,1,"The Truth Is Out There","OVNI caché dans le comté de Kelly : seul, après 2 h du matin (heure du jeu), sur la route au nord-ouest du Starlet Motel, cherchez une voiture garée feux de détresse allumés. Suivez le chemin dans les bois et ramenez la femme enlevée à sa voiture. Si la voiture n'est pas là, partez et revenez plus tard."],
+["Décatombe","En roulant, cognez des gens pour les renverser.",5,1,"Ten Pin","Sur un deux-roues, frappez 10 piétons en moins de 60 secondes (attaque en roulant). Les rues animées de Vice City et Ocean Beach vont vite."],
+["Pas de petit profit","Gagnez 250 000 $ en blanchissant des billets marqués grâce à vos contacts.",20,0,"Dime on the Dollar","Le brouilleur d'encre arrive avec « Credit Check » (chapitre 3). Braquez banques et prêteurs, puis revendez les billets marqués aux receleurs ; Yasmani à Vice City paie le mieux. Le total est cumulé."],
+["Faites-vous plaisir","Dépensez 100 000 $ à travers tous les magasins.",15,0,"Treat Yo Self","100 000 $ cumulés dans tous les commerces. Armes, tuning et tatouages font monter le compteur le plus vite."],
+["Petits boxes","Achetez tous les garages.",15,0,"Little Boxes","Achetez les 8 garages de l'appli Vice City Real Estate (après « Daily Driver », chapitre 2), environ 160 000 $ en tout. Les garages offerts par l'histoire ne comptent pas."],
+["De service","Enregistrez 10 véhicules sur l'application Scooter Bros.",15,0,"On the Spot","L'appli Scooter Bros arrive avec la mission de Moses (chapitre 2). Amenez des véhicules volés à son garage (Port Gellhorn), repeignez-les et enregistrez-les : avant le chapitre 3, seulement ceux sans traceur. Il faut de la place au garage et chaque enregistrement coûte : prenez des véhicules bon marché."],
+["C'est le prix de Vice City","Félicitations ! Vous êtes une légende de Leonida.",0,0,"Vice Got a Price!","Se débloque une fois tous les autres obtenus. Tout est en solo, une seule partie suffit, rien n'est ratable définitivement. Comptez environ 200 h. Vaut 0 G sur Xbox (succès Mythique)."]];
+console.assert(A.length===55&&A.reduce((s,a)=>s+a[2],0)===1000&&A.filter(a=>a[3]).length===28,'liste incomplète');
+
+const $=i=>document.getElementById(i),KEY='gta6-got';
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// succès dont un lieu se trouve sur la carte : lien vers la carte IGN
+const MAPI=new Set([9,13,14,15,16,17,18,19,21,22,24,25,26,27,28,29,32,33,34,36,37,38,39,41,42,44,47,48,50,53]);
+const tomap=i=>MAPI.has(i)?'<a class="tomap" href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Ouvrir la carte IGN ↗</a>':'';
+const id=i=>'a'+String(i+1).padStart(2,'0');
+let got=new Set(),pins=new Set(),db=null,path='',q='',f='all';
+try{got=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));pins=new Set(JSON.parse(localStorage.getItem('gta6-pins')||'[]'))}catch(e){}
+$('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><label><input type="checkbox" id="${id(i)}"><span><span class="n">${esc(a[0])}</span>${a[3]?'<span class="tag">Secret</span>':''}<br><span class="en">Sur Xbox en anglais : ${esc(a[4])}</span><br><span class="d">${esc(a[1])}</span></span><span class="gs">${a[2]}<small> G</small></span><button type="button" class="pin" data-pin="${id(i)}" aria-pressed="false" aria-label="Épingler « ${esc(a[0])} » dans la liste de suivi" title="Épingler dans la liste de suivi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15 2l7 7-2 1-4 4 1 5-2 2-4-4-6 6-1-1 6-6-4-4 2-2 5 1 4-4z"/></svg></button></label><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p>${tomap(i)}</details></li>`).join('');
+function upd(){
+  let n=0,g=0,shown=0;
+  A.forEach((a,i)=>{const k=id(i),on=got.has(k),li=$('r'+k);$(k).checked=on;li.classList.toggle('got',on);if(on){n++;g+=a[2]}
+    const vis=(f==='all'||(f==='got'&&on)||(f==='todo'&&!on)||(f==='secret'&&a[3]))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
+    li.hidden=!vis;if(vis)shown++});
+  $('cnt').textContent=n+' / 55';$('gsc').textContent=g+' / 1000';$('pct').textContent=Math.round(n/55*100)+' %';
+  $('bar').firstChild.style.width=n/55*100+'%';$('bar').setAttribute('aria-valuenow',n);$('empty').style.display=shown?'none':'block';
+  document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));
+  const P=A.map((a,i)=>[a,i]).filter(([,i])=>pins.has(id(i)));
+  $('pinc').textContent=P.length?`${P.filter(([,i])=>got.has(id(i))).length} / ${P.length} obtenus`:'Épinglez un succès avec l\'icône punaise pour le retrouver ici.';
+  $('pins').innerHTML=P.map(([a,i])=>`<div class="pi${got.has(id(i))?' got':''}"><label><input type="checkbox" data-a="${id(i)}"${got.has(id(i))?' checked':''}><span class="n">${esc(a[0])}</span><span class="gs">${a[2]}<small> G</small></span></label><span class="d">${esc(a[1])}</span><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p></details><div class="row"><button type="button" class="lnk" data-go="${id(i)}">Voir dans la liste</button><button type="button" class="lnk" data-unpin="${id(i)}">Retirer</button></div></div>`).join('');
+}
+function savePin(k,on){
+  on?pins.add(k):pins.delete(k);
+  try{localStorage.setItem('gta6-pins',JSON.stringify([...pins]))}catch(err){}
+  upd();
+  if(db){const d=db.doc(path+'/pin_'+k);(on?d.set({pin:true,at:Date.now()}):d.delete()).catch(()=>status('Échec de l\'enregistrement en ligne, réessayez.'))}
+}
+$('pins').addEventListener('change',e=>e.target.dataset.a&&save(e.target.dataset.a,e.target.checked));
+$('pins').addEventListener('click',e=>{const u=e.target.closest('[data-unpin]');if(u)savePin(u.dataset.unpin,false);const g=e.target.closest('[data-go]');if(g){const li=$('r'+g.dataset.go);if(li.hidden){f='all';q='';$('q').value='';document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));upd()}li.querySelector('details').open=true;li.scrollIntoView({block:'center'})}});
+
+const status=t=>$('sync').textContent=t;
+function save(k,on){
+  on?got.add(k):got.delete(k);
+  try{localStorage.setItem(KEY,JSON.stringify([...got]))}catch(err){}
+  upd();
+  if(db){const d=db.doc(path+'/'+k);(on?d.set({got:true,at:Date.now()}):d.delete()).catch(()=>status('Échec de l\'enregistrement en ligne, réessayez.'))}
+}
+$('list').addEventListener('change',e=>e.target.type==='checkbox'&&save(e.target.id,e.target.checked));
+$('list').addEventListener('click',e=>{const pn=e.target.closest('.pin');if(pn){e.preventDefault();savePin(pn.dataset.pin,!pins.has(pn.dataset.pin));return}});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();upd();snap()});
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();snap()}));
+const snap=()=>window.claude?.hot?.snapshot(()=>({q:$('q').value,f}));
+const h=window.claude?.hot;
+const boot=d=>{if(d?.q){$('q').value=d.q;q=d.q.toLowerCase()}if(d?.f){f=d.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f))}upd()};
+h?.ready?h.ready(boot):boot(h?.data??{});
+addEventListener('claude:export',e=>e.detail.setRows('#list',A.map((a,i)=>({'Obtenu':got.has(id(i))?'oui':'non','Épinglé':pins.has(id(i))?'oui':'non','Succès':a[0],'Nom Xbox (anglais)':a[4],'Description':a[1],'Gamerscore':a[2],'Secret':a[3]?'oui':'non','Comment débloquer':a[5]}))));
+// synchro Xbox : xbox.json est mis à jour par le workflow GitHub Actions (.github/workflows/xbox.yml) ; on coche, on ne décoche jamais
+// les noms censurés (« T**s… ») acceptent n'importe quelle lettre à la place des *
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9*]/g,'');
+const pats=A.map((a,i)=>[new RegExp('^'+norm(a[4]).replace(/\*/g,'[a-z0-9*]')+'$'),id(i)]);
+const byEn={get:n=>pats.find(([r])=>r.test(n))?.[1]};
+async function xbox(){
+  try{
+    const r=await fetch('xbox.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const x=await r.json();let add=0;
+    (x.unlocked||[]).forEach(n=>{const k=byEn.get(norm(n));if(k&&!got.has(k)){save(k,true);add++}});
+    const min=Math.round((Date.now()-Date.parse(x.updated))/60000);
+    $('xsync').hidden=false;$('xsync').textContent=`Xbox : ${(x.unlocked||[]).length} succès débloqués, dernier changement il y a ${min<60?Math.max(min,1)+' min':min<2880?Math.round(min/60)+' h':Math.round(min/1440)+' j'}, synchro auto toutes les 10 min environ`+(add?` (${add} coché${add>1?'s':''} à l\'instant)`:'')+'.';
+  }catch(e){}
+}
+xbox();setInterval(xbox,120000);
+(async()=>{
+  const use=window.claude?.use;
+  const [d,u]=use?await Promise.all([use('db'),use('user')]):[null,null];
+  if(!d||!u){status('Sauvegarde locale uniquement (ce navigateur).');return}
+  try{path='data/users/'+await u.id();db=d}catch(e){status('Sauvegarde locale uniquement (ce navigateur).');return}
+  const t=setTimeout(()=>status('Sauvegarde en ligne lente à répondre…'),10000);
+  // une copie en cache (visite précédente) peut manquer les derniers points cochés : on ne retire rien tant que la version confirmée n'est pas arrivée
+  let sure=false;
+  const apply=s=>{
+    const g=new Set(s.docs.filter(x=>x.data().got).map(x=>x.id)),pn=new Set(s.docs.filter(x=>x.data().pin).map(x=>x.id.slice(4)));
+    if(s.metadata?.fromCache){if(sure)return;got.forEach(k=>g.add(k));pins.forEach(k=>pn.add(k))}else{sure=true;clearTimeout(t)}
+    got=g;pins=pn;
+    try{localStorage.setItem(KEY,JSON.stringify([...got]));localStorage.setItem('gta6-pins',JSON.stringify([...pins]))}catch(e){}
+    upd();status(sure?'Progression enregistrée dans votre espace privé.':'Synchronisation de la sauvegarde en ligne…');
+  };
+  db.collection(path).onSnapshot(apply,()=>{clearTimeout(t);status('Erreur de synchronisation : sauvegarde locale utilisée.')});
+  db.collection(path).get().then(s=>{if(!s.metadata?.fromCache)apply(s)}).catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>

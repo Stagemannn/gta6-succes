@@ -71,6 +71,14 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 .note{font-size:13px;color:var(--mute);margin:0}
 .lnk{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--pink);cursor:pointer;padding:6px 0;min-height:36px;text-align:left}
 .tomap{text-decoration:none;display:inline-flex;margin:0 8px 12px 0;font:600 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--sea);background:transparent;color:var(--sea);cursor:pointer;align-items:center}
+#vs{margin-top:18px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+#vs .p{background:rgba(255,255,255,.15);border-radius:12px;padding:12px 14px}
+#vs .p.lead{background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 2px #fff}
+#vs .gt{font-weight:700;overflow-wrap:anywhere}#vs .sc{font:400 30px/1.1 Anton,Impact,sans-serif}#vs .x{font:400 28px Anton,Impact,sans-serif}
+#vs .p .bar{margin-top:8px;height:8px}#vsl{grid-column:1/-1;font-size:14px;margin:0}
+.vsb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vsb span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
+.vsb .ok{border-color:var(--sea);color:var(--sea)}.vsb .first{background:var(--pink);border-color:var(--pink);color:#fff}
 @media(prefers-reduced-motion:reduce){.bar span,summary::before{transition:none}}
 </style>
 </head>
@@ -85,6 +93,7 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 </div>
 <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="55" aria-valuenow="0" id="bar"><span></span></div>
 <div id="sync">Chargement de la sauvegarde…</div><div id="xsync" hidden></div>
+<section id="vs" aria-label="Mode VS" hidden></section>
 </div></header>
 <nav class="views" aria-label="Vues"><a href="#" aria-current="page">Succès</a><a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Carte interactive (IGN) ↗</a><a href="https://gtafits.com" target="_blank" rel="noopener">GTA Fits ↗</a></nav>
 <div class="tools"><div class="w">
@@ -93,6 +102,8 @@ footer ul{display:block;padding-left:18px;list-style:disc}
 <button type="button" data-f="todo" aria-pressed="false">Restants</button>
 <button type="button" data-f="got" aria-pressed="false">Obtenus</button>
 <button type="button" data-f="secret" aria-pressed="false">Secrets</button>
+<button type="button" data-f="him" aria-pressed="false" hidden></button>
+<button type="button" data-f="me" aria-pressed="false" hidden></button>
 </div></div>
 <main id="succes"><div class="cols"><div><ul id="list"></ul><p id="empty">Aucun succès ne correspond.</p></div>
 <aside id="suivi" aria-label="Liste de suivi"><h2>Liste de suivi</h2><p class="note" id="pinc"></p><div id="pins"></div></aside></div></main>
@@ -182,18 +193,19 @@ const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const MAPI=new Set([9,13,14,15,16,17,18,19,21,22,24,25,26,27,28,29,32,33,34,36,37,38,39,41,42,44,47,48,50,53]);
 const tomap=i=>MAPI.has(i)?'<a class="tomap" href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener">Ouvrir la carte IGN ↗</a>':'';
 const id=i=>'a'+String(i+1).padStart(2,'0');
-let got=new Set(),pins=new Set(),db=null,path='',q='',f='all';
+let vs=null,got=new Set(),pins=new Set(),db=null,path='',q='',f='all';
 try{got=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));pins=new Set(JSON.parse(localStorage.getItem('gta6-pins')||'[]'))}catch(e){}
-$('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><label><input type="checkbox" id="${id(i)}"><span><span class="n">${esc(a[0])}</span>${a[3]?'<span class="tag">Secret</span>':''}<br><span class="en">Sur Xbox en anglais : ${esc(a[4])}</span><br><span class="d">${esc(a[1])}</span></span><span class="gs">${a[2]}<small> G</small></span><button type="button" class="pin" data-pin="${id(i)}" aria-pressed="false" aria-label="Épingler « ${esc(a[0])} » dans la liste de suivi" title="Épingler dans la liste de suivi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15 2l7 7-2 1-4 4 1 5-2 2-4-4-6 6-1-1 6-6-4-4 2-2 5 1 4-4z"/></svg></button></label><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p>${tomap(i)}</details></li>`).join('');
+$('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><label><input type="checkbox" id="${id(i)}"><span><span class="n">${esc(a[0])}</span>${a[3]?'<span class="tag">Secret</span>':''}<br><span class="en">Sur Xbox en anglais : ${esc(a[4])}</span><br><span class="d">${esc(a[1])}</span><span class="vsb" id="v${id(i)}"></span></span><span class="gs">${a[2]}<small> G</small></span><button type="button" class="pin" data-pin="${id(i)}" aria-pressed="false" aria-label="Épingler « ${esc(a[0])} » dans la liste de suivi" title="Épingler dans la liste de suivi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15 2l7 7-2 1-4 4 1 5-2 2-4-4-6 6-1-1 6-6-4-4 2-2 5 1 4-4z"/></svg></button></label><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p>${tomap(i)}</details></li>`).join('');
 function upd(){
   let n=0,g=0,shown=0;
   A.forEach((a,i)=>{const k=id(i),on=got.has(k),li=$('r'+k);$(k).checked=on;li.classList.toggle('got',on);if(on){n++;g+=a[2]}
-    const vis=(f==='all'||(f==='got'&&on)||(f==='todo'&&!on)||(f==='secret'&&a[3]))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
+    const vis=(f==='all'||(f==='got'&&on)||(f==='todo'&&!on)||(f==='secret'&&a[3])||(f==='him'&&vs&&vs.him.at[k]!==undefined&&!on)||(f==='me'&&vs&&on&&vs.him.at[k]===undefined))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
     li.hidden=!vis;if(vis)shown++});
   $('cnt').textContent=n+' / 55';$('gsc').textContent=g+' / 1000';$('pct').textContent=Math.round(n/55*100)+' %';
   $('bar').firstChild.style.width=n/55*100+'%';$('bar').setAttribute('aria-valuenow',n);$('empty').style.display=shown?'none':'block';
   document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));
   const P=A.map((a,i)=>[a,i]).filter(([,i])=>pins.has(id(i)));
+  rvs();
   $('pinc').textContent=P.length?`${P.filter(([,i])=>got.has(id(i))).length} / ${P.length} obtenus`:'Épinglez un succès avec l\'icône punaise pour le retrouver ici.';
   $('pins').innerHTML=P.map(([a,i])=>`<div class="pi${got.has(id(i))?' got':''}"><label><input type="checkbox" data-a="${id(i)}"${got.has(id(i))?' checked':''}><span class="n">${esc(a[0])}</span><span class="gs">${a[2]}<small> G</small></span></label><span class="d">${esc(a[1])}</span><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p></details><div class="row"><button type="button" class="lnk" data-go="${id(i)}">Voir dans la liste</button><button type="button" class="lnk" data-unpin="${id(i)}">Retirer</button></div></div>`).join('');
 }
@@ -227,11 +239,34 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',A.map((a,i)=>({'Obt
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9*]/g,'');
 const pats=A.map((a,i)=>[new RegExp('^'+norm(a[4]).replace(/\*/g,'[a-z0-9*]')+'$'),id(i)]);
 const byEn={get:n=>pats.find(([r])=>r.test(n))?.[1]};
+// mode VS : vs = {me:{gt,at:{id:date}}, him:{gt,at:{id:date}}} ; shortcut: un seul adversaire affiché (players[1]), à élargir si besoin
+const day=d=>d?new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):'';
+function rvs(){
+  if(!vs)return;
+  const H=vs.him,hn=Object.keys(H.at).length,hg=Object.keys(H.at).reduce((s,k)=>s+A[+k.slice(1)-1][2],0);
+  const mn=got.size,mg=[...got].reduce((s,k)=>s+A[+k.slice(1)-1][2],0);
+  const card=(gt,n,g,lead)=>`<div class="p${lead?' lead':''}"><div class="gt">${esc(gt)}${lead?' · en tête':''}</div><div class="sc">${n} / 55</div><div>${g} G</div><div class="bar"><span style="width:${n/55*100}%"></span></div></div>`;
+  const onlyHim=Object.keys(H.at).filter(k=>!got.has(k)).length,onlyMe=[...got].filter(k=>H.at[k]===undefined).length;
+  $('vs').innerHTML=card(vs.me.gt,mn,mg,mg>hg)+'<div class="x" aria-hidden="true">VS</div>'+card(H.gt,hn,hg,hg>mg)
+    +`<p id="vsl">${mg===hg?'Égalité au Gamerscore.':(mg>hg?'Tu mènes de '+(mg-hg)+' G.':esc(H.gt)+' mène de '+(hg-mg)+' G.')} ${onlyHim} succès qu'il a et pas toi, ${onlyMe} que tu as et pas lui.</p>`;
+  A.forEach((a,i)=>{const k=id(i),m=vs.me.at[k],h=H.at[k],mine=got.has(k),his=h!==undefined;
+    const first=mine&&his&&m&&h?(m<h?'me':'him'):'';
+    $('v'+k).innerHTML=`<span class="${mine?'ok':''}${first==='me'?' first':''}">${esc(vs.me.gt)} ${mine?'✓'+(m?' '+day(m):''):'—'}${first==='me'?' · 1er':''}</span><span class="${his?'ok':''}${first==='him'?' first':''}">${esc(H.gt)} ${his?'✓'+(h?' '+day(h):''):'—'}${first==='him'?' · 1er':''}</span>`});
+}
+function loadVs(x){
+  const P=x.players||[];if(P.length<2)return;
+  const at=p=>{const o={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn.get(norm(n));if(k)o[k]=d||''});return o};
+  vs={me:{gt:P[0].gamertag,at:at(P[0])},him:{gt:P[1].gamertag,at:at(P[1])}};
+  $('vs').hidden=false;
+  const bh=document.querySelector('[data-f=him]'),bm=document.querySelector('[data-f=me]');
+  bh.textContent=vs.him.gt+' l\'a, pas moi';bm.textContent='Moi, pas '+vs.him.gt;bh.hidden=bm.hidden=false;
+}
 async function xbox(){
   try{
     const r=await fetch('xbox.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;
-    const x=await r.json();let add=0;
+    const x=await r.json();let add=0;loadVs(x);
     (x.unlocked||[]).forEach(n=>{const k=byEn.get(norm(n));if(k&&!got.has(k)){save(k,true);add++}});
+    if(vs&&!add)upd();
     const min=Math.round((Date.now()-Date.parse(x.updated))/60000);
     $('xsync').hidden=false;$('xsync').textContent=`Xbox : ${(x.unlocked||[]).length} succès débloqués, dernier changement il y a ${min<60?Math.max(min,1)+' min':min<2880?Math.round(min/60)+' h':Math.round(min/1440)+' j'}, synchro auto toutes les 10 min environ`+(add?` (${add} coché${add>1?'s':''} à l\'instant)`:'')+'.';
   }catch(e){}

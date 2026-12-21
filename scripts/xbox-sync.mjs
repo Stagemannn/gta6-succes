@@ -1,4 +1,4 @@
-// Récupère les succès GTA 6 débloqués via OpenXBL et écrit xbox.json (lu par index.html).
+// Récupère les succès GTA 6 (les tiens + ceux des amis de VS_GAMERTAGS) via OpenXBL et écrit xbox.json (lu par index.html).
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const KEY = process.env.OPENXBL_KEY?.trim();
@@ -9,6 +9,7 @@ const api = async p => {
   const j = await r.json();
   return j.content ?? j; // OpenXBL enveloppe la réponse Xbox dans « content »
 };
+const setting = (u, k) => u?.settings?.find(s => s.id === k)?.value;
 
 const th = await api('/v2/titles');
 const titles = th.titles || [];
@@ -16,16 +17,38 @@ const game = process.env.XBOX_TITLE_ID
   ? { titleId: process.env.XBOX_TITLE_ID, name: 'GTA 6' }
   : titles.find(t => /grand theft auto vi\b|gta vi\b|gta 6/i.test(t.name || ''));
 if (!game) { console.error('GTA 6 introuvable dans ton historique de jeux. Titres vus :', titles.slice(0, 10).map(t => t.name)); process.exit(1); }
-const xuid = th.xuid || (await api('/v2/account')).profileUsers?.[0]?.id;
-if (!xuid) throw new Error('XUID introuvable');
+const me = (await api('/v2/account')).profileUsers?.[0];
+const myXuid = th.xuid || me?.id;
+if (!myXuid) throw new Error('XUID introuvable');
 
-const res = await api(`/v2/achievements/player/${xuid}/${game.titleId}`);
-const list = Array.isArray(res) ? res : res.achievements || [];
-const unlocked = list.filter(a => a.progressState === 'Achieved').map(a => a.name).sort();
-console.log(`${game.name} (${game.titleId}) : ${unlocked.length}/${list.length} succès débloqués`);
+// { "Nom du succès": "date ISO de déblocage" }
+async function achievements(xuid) {
+  const res = await api(`/v2/achievements/player/${xuid}/${game.titleId}`);
+  const list = Array.isArray(res) ? res : res.achievements || [];
+  const got = {};
+  for (const a of list) if (a.progressState === 'Achieved') got[a.name] = a.progression?.timeUnlocked || null;
+  return { total: list.length, got };
+}
+
+const mine = await achievements(myXuid);
+const players = [{ gamertag: setting(me, 'Gamertag') || 'Moi', me: true, got: mine.got }];
+for (const gt of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
+  try {
+    const xuid = (await api('/v2/friends/search?gt=' + encodeURIComponent(gt))).profileUsers?.[0]?.id;
+    if (!xuid) throw new Error('gamertag introuvable');
+    players.push({ gamertag: gt, got: (await achievements(xuid)).got });
+  } catch (e) {
+    // profil privé ou gamertag faux : on garde la synchro des autres joueurs
+    console.error(`${gt} : ${e.message.split(' {')[0]}`);
+  }
+}
+for (const p of players) console.log(`${p.gamertag} : ${Object.keys(p.got).length}/${mine.total} succès`);
 
 let prev = {};
 try { prev = JSON.parse(readFileSync('xbox.json', 'utf8')); } catch {}
-if (JSON.stringify(prev.unlocked) === JSON.stringify(unlocked)) { console.log('Aucun changement.'); process.exit(0); }
-writeFileSync('xbox.json', JSON.stringify({ updated: new Date().toISOString(), title: game.name, titleId: String(game.titleId), total: list.length, unlocked }, null, 2) + '\n');
+if (JSON.stringify(prev.players) === JSON.stringify(players)) { console.log('Aucun changement.'); process.exit(0); }
+writeFileSync('xbox.json', JSON.stringify({
+  updated: new Date().toISOString(), title: game.name, titleId: String(game.titleId), total: mine.total,
+  unlocked: Object.keys(mine.got).sort(), players,
+}, null, 2) + '\n');
 console.log('xbox.json mis à jour.');

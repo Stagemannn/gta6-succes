@@ -18,6 +18,7 @@ jobs:
         env:
           OPENXBL_KEY: ${{ secrets.OPENXBL_KEY }}
           XBOX_TITLE_ID: ${{ vars.XBOX_TITLE_ID }}
+          VS_GAMERTAGS: BlackT8   # joueurs du mode VS, séparés par des virgules
       - name: Enregistrer xbox.json
         run: |
           [ -f xbox.json ] || exit 0

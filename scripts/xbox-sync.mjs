@@ -6,7 +6,8 @@ if (!KEY) { console.log('Secret OPENXBL_KEY pas encore enregistré : rien à fai
 const api = async p => {
   const r = await fetch('https://api.xbl.io' + p, { headers: { 'X-Authorization': KEY, Accept: 'application/json', 'Accept-Language': 'en-US' } });
   if (!r.ok) throw new Error(`${p} -> HTTP ${r.status} ${await r.text()}`);
-  return r.json();
+  const j = await r.json();
+  return j.content ?? j; // OpenXBL enveloppe la réponse Xbox dans « content »
 };
 
 const th = await api('/v2/titles');

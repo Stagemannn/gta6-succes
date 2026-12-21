@@ -1,7 +1,7 @@
 // Récupère les succès GTA 6 débloqués via OpenXBL et écrit xbox.json (lu par index.html).
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const KEY = process.env.OPENXBL_KEY;
+const KEY = process.env.OPENXBL_KEY?.trim();
 if (!KEY) { console.log('Secret OPENXBL_KEY pas encore enregistré : rien à faire.'); process.exit(0); }
 const api = async p => {
   const r = await fetch('https://api.xbl.io' + p, { headers: { 'X-Authorization': KEY, Accept: 'application/json' } });

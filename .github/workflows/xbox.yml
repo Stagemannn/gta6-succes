@@ -20,6 +20,7 @@ jobs:
           XBOX_TITLE_ID: ${{ vars.XBOX_TITLE_ID }}
       - name: Enregistrer xbox.json
         run: |
+          [ -f xbox.json ] || exit 0
           git add xbox.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"

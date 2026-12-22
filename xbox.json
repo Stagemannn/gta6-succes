@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T12:58:51.229Z",
+  "updated": "2026-12-22T13:02:48.739Z",
   "title": "Grand Theft Auto VI",
   "titleId": "2035456122",
   "total": 55,
@@ -90,7 +90,9 @@
         "The Goodtime State": 65,
         "Actions Speak Louder": 89
       },
-      "hours": 254
+      "hours": 254,
+      "found": 99.99,
+      "chal": 30
     },
     {
       "gamertag": "BlackT8",

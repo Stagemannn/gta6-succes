@@ -44,6 +44,7 @@ li details:has(+details){border-radius:0}
 .cent{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px}
 .cent th,.cent td{text-align:left;padding:7px 6px 7px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
 .cent thead th{border:0;font-weight:600}.cent td,.cent thead th+th{text-align:right;white-space:nowrap;padding:7px 0 7px 8px}
+#v100{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}#v100 h2{font:400 24px/1.1 Anton,Impact,sans-serif;margin:0 0 8px}
 .cent small{color:var(--mute)}.cent .ok{color:var(--sea);font-weight:600}
 .en{font-size:13px;color:var(--mute);font-style:italic}
 li.got .n{text-decoration:line-through;text-decoration-color:var(--pink)}
@@ -128,9 +129,10 @@ header,header *{font-family:'Pricedown Bl',Anton,Impact,sans-serif!important;let
 <button type="button" data-f="m0" aria-pressed="false">Stageman manquant</button>
 <button type="button" data-f="m1" aria-pressed="false">BlackT8 manquant</button>
 <button type="button" data-f="none" aria-pressed="false">Personne n'a obtenu</button>
+<button type="button" data-f="cent" aria-pressed="false">Détails 100 %</button>
 </div>
 </div></div>
-<main id="succes"><div class="cols"><div><ul id="list"></ul><p id="empty">Aucun succès ne correspond.</p></div>
+<main id="succes"><div class="cols"><div><section id="v100" hidden><h2>Détails 100 %</h2><div class="centb"></div></section><ul id="list"></ul><p id="empty">Aucun succès ne correspond.</p></div>
 <aside id="suivi" aria-label="Liste de suivi"><h2>Liste de suivi</h2><p class="note" id="pinc"></p><div id="pins"></div></aside></div></main>
 <section class="embed" id="v-outfits" aria-label="Outfits" hidden><iframe data-src="https://gtafits.com/" title="GTA 6 Fits : tenues de GTA 6" allow="fullscreen; clipboard-write"></iframe><p class="src">Tenues de GTA 6 Fits · <a href="https://gtafits.com/" target="_blank" rel="noopener">Ouvrir sur gtafits.com ↗</a></p></section>
 <footer><div class="w">
@@ -228,13 +230,14 @@ try{pins=new Set(JSON.parse(localStorage.getItem('gta6-pins')||'[]'))}catch(e){}
 const has=(p,k)=>P[p].at[k]!==undefined;
 const day=d=>d?new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):'';
 const pinSvg='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15 2l7 7-2 1-4 4 1 5-2 2-4-4-6 6-1-1 6-6-4-4 2-2 5 1 4-4z"/></svg>';
-$('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><div class="h"><span><span class="n">${esc(a[0])}</span>${a[3]?'<span class="tag">Secret</span>':''}<br><span class="en">Sur Xbox en anglais : ${esc(a[4])}</span><br><span class="d">${esc(a[1])}</span><span class="vsb" id="v${id(i)}"></span></span><span class="gs">${a[2]}<small> G</small></span><button type="button" class="pin" data-pin="${id(i)}" aria-pressed="false" aria-label="Épingler « ${esc(a[0])} » dans la liste de suivi" title="Épingler dans la liste de suivi">${pinSvg}</button></div><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p>${tomap(i)}</details>${a[4]==='A Long Road'?'<details><summary>Détail du 100 %</summary><div id="cent"></div></details>':''}</li>`).join('');
+$('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><div class="h"><span><span class="n">${esc(a[0])}</span>${a[3]?'<span class="tag">Secret</span>':''}<br><span class="en">Sur Xbox en anglais : ${esc(a[4])}</span><br><span class="d">${esc(a[1])}</span><span class="vsb" id="v${id(i)}"></span></span><span class="gs">${a[2]}<small> G</small></span><button type="button" class="pin" data-pin="${id(i)}" aria-pressed="false" aria-label="Épingler « ${esc(a[0])} » dans la liste de suivi" title="Épingler dans la liste de suivi">${pinSvg}</button></div><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p>${tomap(i)}</details>${a[4]==='A Long Road'?'<details><summary>Détail du 100 %</summary><div class="centb"></div></details>':''}</li>`).join('');
 const badges=k=>{const d=[P[0].at[k],P[1].at[k]],first=d[0]&&d[1]?(d[0]<d[1]?0:1):-1;
   return P.map((p,j)=>{const pc=!has(j,k)&&p.pr?.[k];
     return pc?`<span class="pr" style="--p:${pc}%" title="${esc(p.name)} : ${pc} % de progression">${esc(p.name)} ${pc} %</span>`:`<span class="${has(j,k)?'ok':''}${first===j?' first':''}">${esc(p.name)} ${has(j,k)?'✓'+(d[j]?' '+day(d[j]):''):'—'}${first===j?' · 1er':''}</span>`}).join('')};
 // objectifs du 100 % que l'on retrouve par d'autres succès : [objectif, but, % du total, succès Xbox, cible du succès (0 = Xbox ne donne pas l'avancement)]
 const CENT=[["Histoire principale",1,50,"You Gotta Know When to Get Off",0],["Billets marqués revendus (250 000 $)",1,2,"Dime on the Dollar",0],["Coffres de banque",8,2,"Maximum Withdrawal",5],["Opérations de gangs",39,3,"Pest Control",0,9],["Défis",70,1,"One Last Thing",50],["Cascades",300,1,"Cunning Stunts",250],["Lieux scannés avec WAiNK",100,1,"You WAiNKer!",100],["Méditations",15,1,"Positive Mental Attitude",18],["Courses gagnées",30,1,"Earn Cash, Not Kudos",20],["Séries de cartes",15,1,"Don't Touch My Deck",3],["Médailles d'or de tir",42,1,"The Shootist",42],["Courses de drones",42,1,"Top Fun",14],["Jeux d'arcade",4,1,"Stick Fiddler",0,1]].map(o=>[...o.slice(0,3),id(A.findIndex(a=>a[4]===o[3])),...o.slice(4)]);
 const CENTX='100 missions optionnelles (6 %), 22 braquages de banque (2 %), 7 prêteurs sur salaire (2 %), 34 casses éclair (2 %), 50 braquages de magasins (2 %), 100 000 $ de drogue (2 %), 100 000 $ de bijoux (2 %) et 200 000 $ de véhicules (2 %) revendus, puis 1 % chacun : 5 séries de Kenton, 33 découvertes sous-marines, 30 magazines et livres, 100 flamants, 2 playlists, 70 styles, 10 ors en défi de course, 5 adversaires au billard, 2 mini-golfs, 90 paniers de basket, 15 cibles de Bret';
+const K100=id(A.findIndex(a=>a[4]==='A Long Road'));
 // quand le succès est obtenu, Xbox ne compte plus au-delà de sa cible : on affiche « N + »
 function cent(j,[,t,,k,s,min]){
   if(k===id(A.findIndex(a=>a[4]==='One Last Thing'))&&P[j].chal!=null){const n=Math.round(P[j].chal*80/100);return n>=t?'✓':`${n} / ${t}`}
@@ -250,13 +253,14 @@ function upd(){
     const vis=(f==='all'||(f==='g0'&&x)||(f==='g1'&&y)||(f==='m0'&&!x)||(f==='m1'&&!y)||(f==='none'&&!x&&!y))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
     li.hidden=!vis;if(vis)shown++});
   const td=v=>`<td${v==='✓'?' class="ok"':''}>${v}</td>`,found=p=>p.found==null?'?':p.found>=99.9?'✓':Math.floor(p.found)+' %';
-  $('cent').innerHTML=`<table class="cent"><thead><tr><th>Objectif</th>${P.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${CENT.map(o=>`<tr><th>${esc(o[0])} <small>${o[2]} %</small></th>${td(cent(0,o))}${td(cent(1,o))}</tr>`).join('')}<tr><th>200 véhicules, 50 armes et 100 animaux découverts <small>3 %</small></th>${P.map(p=>td(found(p))).join('')}</tr></tbody></table><p class="note">Le petit % est la part de l'objectif dans le 100 %. « 9 + » : au moins 9, Xbox ne compte pas au-delà. « ? » : Xbox ne le dit pas.</p><p class="note">Xbox ne dit rien des 19 autres objectifs, à suivre dans le jeu (Progression > Stats > 100 %) : ${CENTX}.</p>`;
+  const tbl=`<table class="cent"><thead><tr><th>Objectif</th>${P.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody><tr><th><b>Total donné par Xbox</b></th>${P.map((p,j)=>td(has(j,K100)?'✓':(p.pr?.[K100]||0)+' %')).join('')}</tr>${CENT.map(o=>`<tr><th>${esc(o[0])} <small>${o[2]} %</small></th>${td(cent(0,o))}${td(cent(1,o))}</tr>`).join('')}<tr><th>200 véhicules, 50 armes et 100 animaux découverts <small>3 %</small></th>${P.map(p=>td(found(p))).join('')}</tr></tbody></table><p class="note">Le petit % est la part de l'objectif dans le 100 %. « 9 + » : au moins 9, Xbox ne compte pas au-delà. « ? » : Xbox ne le dit pas.</p><p class="note">Xbox ne dit rien des 19 autres objectifs, à suivre dans le jeu (Progression > Stats > 100 %) : ${CENTX}.</p>`;
+  document.querySelectorAll('.centb').forEach(e=>e.innerHTML=tbl);$('v100').hidden=f!=='cent';
   const crown='<svg class="crown" viewBox="0 0 24 24" role="img" aria-label="En tête"><title>En tête</title><path fill="currentColor" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg>';
   const S=P.map(p=>{const ks=Object.keys(p.at);return{n:ks.length,g:ks.reduce((s,k)=>s+G(k),0)}});
   const lead=S[0].g===S[1].g?-1:S[0].g>S[1].g?0:1;
   $('vs').innerHTML=P.map((p,j)=>`<article class="card" aria-label="Carte de ${esc(p.name)}"><div class="ph">${esc(p.name[0]||'?')}${p.pic?`<img src="${esc(p.pic)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="nm">${esc(p.name)}${lead===j?crown:''}</div></div><dl><div><dt>Succès</dt><dd>${S[j].n} / 55</dd></div><div><dt>Gamerscore</dt><dd>${S[j].g} / 1000</dd></div><div><dt>Progression</dt><dd>${Math.round(S[j].n/55*100)} %</dd></div><div><dt>Temps de jeu</dt><dd>${p.hours==null?'—':p.hours+' h'}</dd></div></dl><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></article>`).join('<div class="x" aria-hidden="true">VS</div>');
   P.forEach((p,j)=>{document.querySelector(`[data-f=g${j}]`).textContent=p.name+' obtenu';document.querySelector(`[data-f=m${j}]`).textContent=p.name+' manquant'});
-  $('empty').style.display=shown?'none':'block';
+  $('empty').style.display=shown||f==='cent'?'none':'block';
   document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));
   const L=A.map((a,i)=>[a,i]).filter(([,i])=>pins.has(id(i)));
   $('pinc').textContent=L.length?`${L.filter(([,i])=>has(0,id(i))&&has(1,id(i))).length} / ${L.length} obtenus par les deux`:'Les succès épinglés avec l\'icône punaise apparaissent ici.';
@@ -270,7 +274,7 @@ function savePin(k,on){
 const setF=v=>{f=v;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f))};
 $('pins').addEventListener('click',e=>{const u=e.target.closest('[data-unpin]');if(u)savePin(u.dataset.unpin,false);const g=e.target.closest('[data-go]');if(g){const li=$('r'+g.dataset.go);if(li.hidden){setF('all');q='';$('q').value='';upd()}li.querySelector('details').open=true;li.scrollIntoView({block:'center'})}});
 $('list').addEventListener('click',e=>{const pn=e.target.closest('.pin');if(pn)savePin(pn.dataset.pin,!pins.has(pn.dataset.pin))});
-$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();upd()});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(f==='cent')setF('all');upd()});
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{setF(b.dataset.f);upd()}));
 upd();
 // les noms censurés (« T**s… ») acceptent n'importe quelle lettre à la place des *

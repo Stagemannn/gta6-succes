@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T12:48:41.088Z",
+  "updated": "2026-12-22T12:50:27.478Z",
   "title": "Grand Theft Auto VI",
   "titleId": "2035456122",
   "total": 55,
@@ -140,7 +140,8 @@
         "You WAiNKer!": 9,
         "One Last Thing": 46,
         "The Goodtime State": 71
-      }
+      },
+      "hours": 206
     }
   ]
 }

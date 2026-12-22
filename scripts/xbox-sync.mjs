@@ -61,7 +61,11 @@ const players = [{ gamertag: myName, me: true, pic: pic(me) || fixPic(before(myN
 for (const tag of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
   const gt = tag.split('#')[0]; // pseudo affiché, sans le suffixe #1234
   try {
-    const prof = (await api('/v2/friends/search?gt=' + encodeURIComponent(tag.replace('#', '')))).profileUsers?.[0];
+    let prof;
+    for (let i = 0; i < 3 && !prof?.id; i++) { // la recherche répond parfois vide alors que le profil existe
+      if (i) await new Promise(r => setTimeout(r, 3000));
+      prof = (await api('/v2/friends/search?gt=' + encodeURIComponent(tag.replace('#', '')))).profileUsers?.[0];
+    }
     const xuid = prof?.id;
     if (!xuid) throw new Error('gamertag introuvable');
     console.log(`${tag} -> profil Xbox « ${setting(prof, 'Gamertag')} »`);

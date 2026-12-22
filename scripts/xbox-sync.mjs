@@ -45,19 +45,23 @@ async function achievements(xuid) {
   return { total: list.length, got, prog };
 }
 
-// heures de jeu entières (null si Xbox ne les donne pas) : à la minute, chaque synchro créerait un commit
-async function hours(xuid) {
+// hours = heures de jeu entières (à la minute, chaque synchro créerait un commit), found = % véhicules/armes/animaux, chal = % des 80 défis
+// une valeur que Xbox ne donne pas garde celle du passage précédent
+async function stats(xuid, old) {
+  let list = [];
   try {
-    const r = await api('/v2/player/stats', { xuids: [xuid], stats: [{ name: 'MinutesPlayed', titleId: String(game.titleId) }] });
-    const m = r.statlistscollection?.[0]?.stats?.find(s => s.name === 'MinutesPlayed')?.value;
-    return m == null ? null : Math.floor(+m / 60);
-  } catch (e) { console.error(`Temps de jeu : ${e.message.split(' {')[0]}`); return null; }
+    const r = await api('/v2/player/stats', { xuids: [xuid], stats: ['MinutesPlayed', 'HeroStat2', 'HeroStat4'].map(name => ({ name, titleId: String(game.titleId) })) });
+    list = r.statlistscollection?.[0]?.stats || [];
+  } catch (e) { console.error(`Stats du jeu : ${e.message.split(' {')[0]}`); }
+  const val = n => { const v = list.find(s => s.name === n)?.value; return v == null ? null : +v; };
+  const min = val('MinutesPlayed');
+  return { hours: min == null ? old?.hours ?? null : Math.floor(min / 60), found: val('HeroStat2') ?? old?.found ?? null, chal: val('HeroStat4') ?? old?.chal ?? null };
 }
 
 const mine = await achievements(myXuid);
 const myName = process.env.ME_NAME || setting(me, 'Gamertag') || 'Joueur 1';
 // OpenXBL renvoie parfois un profil vide : on garde alors l'image du passage précédent
-const players = [{ gamertag: myName, me: true, pic: pic(me) || fixPic(before(myName)?.pic), got: mine.got, prog: mine.prog, hours: await hours(myXuid) ?? before(myName)?.hours ?? null }];
+const players = [{ gamertag: myName, me: true, pic: pic(me) || fixPic(before(myName)?.pic), got: mine.got, prog: mine.prog, ...await stats(myXuid, before(myName)) }];
 for (const tag of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
   const gt = tag.split('#')[0]; // pseudo affiché, sans le suffixe #1234
   try {
@@ -71,7 +75,7 @@ for (const tag of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim())
     console.log(`${tag} -> profil Xbox « ${setting(prof, 'Gamertag')} »`);
     const his = await achievements(xuid);
     if (!his.total) console.error(`${gt} : Xbox ne renvoie aucun succès GTA 6 (jeu jamais lancé ou succès masqués par ses paramètres de confidentialité)`);
-    players.push({ gamertag: gt, pic: pic(prof) || fixPic(before(gt)?.pic), got: his.got, prog: his.prog, hours: await hours(xuid) ?? before(gt)?.hours ?? null });
+    players.push({ gamertag: gt, pic: pic(prof) || fixPic(before(gt)?.pic), got: his.got, prog: his.prog, ...await stats(xuid, before(gt)) });
   } catch (e) {
     // profil privé ou gamertag faux : on garde la synchro des autres joueurs
     console.error(`${gt} : ${e.message.split(' {')[0]}`);

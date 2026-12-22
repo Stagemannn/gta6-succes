@@ -40,6 +40,11 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"▸";transition:transform .2s}
 details[open] summary::before{transform:rotate(90deg)}
 details p{margin:0 0 14px;font-size:15px}
+li details:has(+details){border-radius:0}
+.cent{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px}
+.cent th,.cent td{text-align:left;padding:7px 6px 7px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
+.cent thead th{border:0;font-weight:600}.cent td,.cent thead th+th{text-align:right;white-space:nowrap;padding:7px 0 7px 8px}
+.cent small{color:var(--mute)}.cent .ok{color:var(--sea);font-weight:600}
 .en{font-size:13px;color:var(--mute);font-style:italic}
 li.got .n{text-decoration:line-through;text-decoration-color:var(--pink)}
 .n{font-weight:700}
@@ -143,6 +148,7 @@ header,header *{font-family:'Pricedown Bl',Anton,Impact,sans-serif!important;let
 <li>Les noms français viennent de Gamewave et n'ont pas été comparés à une console Xbox en français : ils peuvent différer légèrement. Le nom anglais est affiché sous chaque succès.</li>
 <li>« N****s, cul et argent sale » / « T**s Ass Drug Money » : le nom est censuré par les deux sources, le nom exact n'a pas pu être vérifié.</li>
 <li>Certains chiffres des astuces varient selon les guides (nombre de trésors de Kenton, de voitures pour Randy, de méditations) : ce sont ceux de GTABase qui sont repris.</li>
+<li>Détail du 100 % : objectifs et parts d'après <a href="https://games.gg/grand-theft-auto-vi/guides/gta-6-complete-checklist/">GAMES.GG</a>. L'avancement est déduit des autres succès Xbox et des stats publiées par le jeu, pas lu directement.</li>
 <li>« C'est le prix de Vice City » vaut 0 G sur Xbox (succès final, obtenu après tous les autres).</li>
 <li>Progression de chaque joueur lue automatiquement sur Xbox via <a href="https://xbl.io">OpenXBL</a>, toutes les 5 min environ quand le PC de Stageman est allumé, plus rarement sinon. Les succès épinglés sont gardés dans le navigateur utilisé.</li>
 </ul>
@@ -222,16 +228,29 @@ try{pins=new Set(JSON.parse(localStorage.getItem('gta6-pins')||'[]'))}catch(e){}
 const has=(p,k)=>P[p].at[k]!==undefined;
 const day=d=>d?new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):'';
 const pinSvg='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15 2l7 7-2 1-4 4 1 5-2 2-4-4-6 6-1-1 6-6-4-4 2-2 5 1 4-4z"/></svg>';
-$('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><div class="h"><span><span class="n">${esc(a[0])}</span>${a[3]?'<span class="tag">Secret</span>':''}<br><span class="en">Sur Xbox en anglais : ${esc(a[4])}</span><br><span class="d">${esc(a[1])}</span><span class="vsb" id="v${id(i)}"></span></span><span class="gs">${a[2]}<small> G</small></span><button type="button" class="pin" data-pin="${id(i)}" aria-pressed="false" aria-label="Épingler « ${esc(a[0])} » dans la liste de suivi" title="Épingler dans la liste de suivi">${pinSvg}</button></div><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p>${tomap(i)}</details></li>`).join('');
+$('list').innerHTML=A.map((a,i)=>`<li id="r${id(i)}"><div class="h"><span><span class="n">${esc(a[0])}</span>${a[3]?'<span class="tag">Secret</span>':''}<br><span class="en">Sur Xbox en anglais : ${esc(a[4])}</span><br><span class="d">${esc(a[1])}</span><span class="vsb" id="v${id(i)}"></span></span><span class="gs">${a[2]}<small> G</small></span><button type="button" class="pin" data-pin="${id(i)}" aria-pressed="false" aria-label="Épingler « ${esc(a[0])} » dans la liste de suivi" title="Épingler dans la liste de suivi">${pinSvg}</button></div><details><summary>Comment débloquer</summary><p>${esc(a[5])}</p>${tomap(i)}</details>${a[4]==='A Long Road'?'<details><summary>Détail du 100 %</summary><div id="cent"></div></details>':''}</li>`).join('');
 const badges=k=>{const d=[P[0].at[k],P[1].at[k]],first=d[0]&&d[1]?(d[0]<d[1]?0:1):-1;
   return P.map((p,j)=>{const pc=!has(j,k)&&p.pr?.[k];
     return pc?`<span class="pr" style="--p:${pc}%" title="${esc(p.name)} : ${pc} % de progression">${esc(p.name)} ${pc} %</span>`:`<span class="${has(j,k)?'ok':''}${first===j?' first':''}">${esc(p.name)} ${has(j,k)?'✓'+(d[j]?' '+day(d[j]):''):'—'}${first===j?' · 1er':''}</span>`}).join('')};
+// objectifs du 100 % que l'on retrouve par d'autres succès : [objectif, but, % du total, succès Xbox, cible du succès (0 = Xbox ne donne pas l'avancement)]
+const CENT=[["Histoire principale",1,50,"You Gotta Know When to Get Off",0],["Billets marqués revendus (250 000 $)",1,2,"Dime on the Dollar",0],["Coffres de banque",8,2,"Maximum Withdrawal",5],["Opérations de gangs",39,3,"Pest Control",0,9],["Défis",70,1,"One Last Thing",50],["Cascades",300,1,"Cunning Stunts",250],["Lieux scannés avec WAiNK",100,1,"You WAiNKer!",100],["Méditations",15,1,"Positive Mental Attitude",18],["Courses gagnées",30,1,"Earn Cash, Not Kudos",20],["Séries de cartes",15,1,"Don't Touch My Deck",3],["Médailles d'or de tir",42,1,"The Shootist",42],["Courses de drones",42,1,"Top Fun",14],["Jeux d'arcade",4,1,"Stick Fiddler",0,1]].map(o=>[...o.slice(0,3),id(A.findIndex(a=>a[4]===o[3])),...o.slice(4)]);
+const CENTX='100 missions optionnelles (6 %), 22 braquages de banque (2 %), 7 prêteurs sur salaire (2 %), 34 casses éclair (2 %), 50 braquages de magasins (2 %), 100 000 $ de drogue (2 %), 100 000 $ de bijoux (2 %) et 200 000 $ de véhicules (2 %) revendus, puis 1 % chacun : 5 séries de Kenton, 33 découvertes sous-marines, 30 magazines et livres, 100 flamants, 2 playlists, 70 styles, 10 ors en défi de course, 5 adversaires au billard, 2 mini-golfs, 90 paniers de basket, 15 cibles de Bret';
+// quand le succès est obtenu, Xbox ne compte plus au-delà de sa cible : on affiche « N + »
+function cent(j,[,t,,k,s,min]){
+  if(k===id(A.findIndex(a=>a[4]==='One Last Thing'))&&P[j].chal!=null){const n=Math.round(P[j].chal*80/100);return n>=t?'✓':`${n} / ${t}`}
+  const got=has(j,k),n=got?(s||min||t):Math.ceil((P[j].pr?.[k]||0)*s/100);
+  if(got&&n>=t)return '✓';
+  if(!s&&!got)return min?'?':'non';
+  return `${!got&&s>100&&n?'≈ ':''}${n}${got||(n&&s===14)?' +':''} / ${t}`; // drones : le succès compte les lieux gagnés, pas les courses
+}
 function upd(){
   let shown=0;
   A.forEach((a,i)=>{const k=id(i),x=has(0,k),y=has(1,k),li=$('r'+k);
     li.classList.toggle('got',x&&y);$('v'+k).innerHTML=badges(k);
     const vis=(f==='all'||(f==='g0'&&x)||(f==='g1'&&y)||(f==='m0'&&!x)||(f==='m1'&&!y)||(f==='none'&&!x&&!y))&&(!q||(a[0]+' '+a[1]+' '+a[4]+' '+a[5]).toLowerCase().includes(q));
     li.hidden=!vis;if(vis)shown++});
+  const td=v=>`<td${v==='✓'?' class="ok"':''}>${v}</td>`,found=p=>p.found==null?'?':p.found>=99.9?'✓':Math.floor(p.found)+' %';
+  $('cent').innerHTML=`<table class="cent"><thead><tr><th>Objectif</th>${P.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${CENT.map(o=>`<tr><th>${esc(o[0])} <small>${o[2]} %</small></th>${td(cent(0,o))}${td(cent(1,o))}</tr>`).join('')}<tr><th>200 véhicules, 50 armes et 100 animaux découverts <small>3 %</small></th>${P.map(p=>td(found(p))).join('')}</tr></tbody></table><p class="note">Le petit % est la part de l'objectif dans le 100 %. « 9 + » : au moins 9, Xbox ne compte pas au-delà. « ? » : Xbox ne le dit pas.</p><p class="note">Xbox ne dit rien des 19 autres objectifs, à suivre dans le jeu (Progression > Stats > 100 %) : ${CENTX}.</p>`;
   const crown='<svg class="crown" viewBox="0 0 24 24" role="img" aria-label="En tête"><title>En tête</title><path fill="currentColor" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg>';
   const S=P.map(p=>{const ks=Object.keys(p.at);return{n:ks.length,g:ks.reduce((s,k)=>s+G(k),0)}});
   const lead=S[0].g===S[1].g?-1:S[0].g>S[1].g?0:1;
@@ -263,7 +282,7 @@ async function xbox(){
   try{
     const r=await fetch('xbox.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const x=await r.json();
-    (x.players||[]).slice(0,2).forEach((p,j)=>{const at={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn(n);if(k)at[k]=d||''});const pr={};Object.entries(p.prog||{}).forEach(([n,v])=>{const k=byEn(n);if(k)pr[k]=v});P[j]={name:p.gamertag||P[j].name,pic:p.pic,hours:p.hours,at,pr}});
+    (x.players||[]).slice(0,2).forEach((p,j)=>{const at={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn(n);if(k)at[k]=d||''});const pr={};Object.entries(p.prog||{}).forEach(([n,v])=>{const k=byEn(n);if(k)pr[k]=v});P[j]={name:p.gamertag||P[j].name,pic:p.pic,hours:p.hours,found:p.found,chal:p.chal,at,pr}});
     upd();
     $('xsync').textContent=`Synchro Xbox automatique toutes les 5 min environ · dernier changement il y a ${ago(x.updated)}.`;
   }catch(e){$('xsync').textContent='Progression Xbox indisponible pour le moment.'}

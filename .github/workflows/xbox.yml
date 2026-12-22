@@ -1,7 +1,7 @@
 name: Synchro Xbox
 on:
   schedule:
-    - cron: '*/5 * * * *'     # GitHub peut retarder ces lancements de plusieurs minutes
+    - cron: '*/5 * * * *'     # secours : GitHub ne le lance que toutes les quelques heures ; la tâche Windows « GTA6 Synchro Xbox » s'en charge toutes les 5 min
   workflow_dispatch:
 permissions:
   contents: write

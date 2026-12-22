@@ -144,7 +144,7 @@ header,header *{font-family:'Pricedown Bl',Anton,Impact,sans-serif!important;let
 <li>« N****s, cul et argent sale » / « T**s Ass Drug Money » : le nom est censuré par les deux sources, le nom exact n'a pas pu être vérifié.</li>
 <li>Certains chiffres des astuces varient selon les guides (nombre de trésors de Kenton, de voitures pour Randy, de méditations) : ce sont ceux de GTABase qui sont repris.</li>
 <li>« C'est le prix de Vice City » vaut 0 G sur Xbox (succès final, obtenu après tous les autres).</li>
-<li>Progression de chaque joueur lue automatiquement sur Xbox via <a href="https://xbl.io">OpenXBL</a>, toutes les 5 min environ. Les succès épinglés sont gardés dans le navigateur utilisé.</li>
+<li>Progression de chaque joueur lue automatiquement sur Xbox via <a href="https://xbl.io">OpenXBL</a>, toutes les 5 min environ quand le PC de Stageman est allumé, plus rarement sinon. Les succès épinglés sont gardés dans le navigateur utilisé.</li>
 </ul>
 </div></footer>
 <script>
@@ -235,7 +235,7 @@ function upd(){
   const crown='<svg class="crown" viewBox="0 0 24 24" role="img" aria-label="En tête"><title>En tête</title><path fill="currentColor" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg>';
   const S=P.map(p=>{const ks=Object.keys(p.at);return{n:ks.length,g:ks.reduce((s,k)=>s+G(k),0)}});
   const lead=S[0].g===S[1].g?-1:S[0].g>S[1].g?0:1;
-  $('vs').innerHTML=P.map((p,j)=>`<article class="card" aria-label="Carte de ${esc(p.name)}"><div class="ph">${esc(p.name[0]||'?')}${p.pic?`<img src="${esc(p.pic)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="nm">${esc(p.name)}${lead===j?crown:''}</div></div><dl><div><dt>Succès</dt><dd>${S[j].n} / 55</dd></div><div><dt>Gamerscore</dt><dd>${S[j].g} / 1000</dd></div><div><dt>Progression</dt><dd>${Math.round(S[j].n/55*100)} %</dd></div></dl><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></article>`).join('<div class="x" aria-hidden="true">VS</div>');
+  $('vs').innerHTML=P.map((p,j)=>`<article class="card" aria-label="Carte de ${esc(p.name)}"><div class="ph">${esc(p.name[0]||'?')}${p.pic?`<img src="${esc(p.pic)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="nm">${esc(p.name)}${lead===j?crown:''}</div></div><dl><div><dt>Succès</dt><dd>${S[j].n} / 55</dd></div><div><dt>Gamerscore</dt><dd>${S[j].g} / 1000</dd></div><div><dt>Progression</dt><dd>${Math.round(S[j].n/55*100)} %</dd></div><div><dt>Temps de jeu</dt><dd>${p.hours==null?'—':p.hours+' h'}</dd></div></dl><div class="bar" role="progressbar" aria-label="Progression de ${esc(p.name)}" aria-valuemin="0" aria-valuemax="55" aria-valuenow="${S[j].n}"><span style="width:${S[j].n/55*100}%"></span></div></article>`).join('<div class="x" aria-hidden="true">VS</div>');
   P.forEach((p,j)=>{document.querySelector(`[data-f=g${j}]`).textContent=p.name+' obtenu';document.querySelector(`[data-f=m${j}]`).textContent=p.name+' manquant'});
   $('empty').style.display=shown?'none':'block';
   document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',pins.has(b.dataset.pin)));
@@ -263,7 +263,7 @@ async function xbox(){
   try{
     const r=await fetch('xbox.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const x=await r.json();
-    (x.players||[]).slice(0,2).forEach((p,j)=>{const at={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn(n);if(k)at[k]=d||''});const pr={};Object.entries(p.prog||{}).forEach(([n,v])=>{const k=byEn(n);if(k)pr[k]=v});P[j]={name:p.gamertag||P[j].name,pic:p.pic,at,pr}});
+    (x.players||[]).slice(0,2).forEach((p,j)=>{const at={};Object.entries(p.got||{}).forEach(([n,d])=>{const k=byEn(n);if(k)at[k]=d||''});const pr={};Object.entries(p.prog||{}).forEach(([n,v])=>{const k=byEn(n);if(k)pr[k]=v});P[j]={name:p.gamertag||P[j].name,pic:p.pic,hours:p.hours,at,pr}});
     upd();
     $('xsync').textContent=`Synchro Xbox automatique toutes les 5 min environ · dernier changement il y a ${ago(x.updated)}.`;
   }catch(e){$('xsync').textContent='Progression Xbox indisponible pour le moment.'}

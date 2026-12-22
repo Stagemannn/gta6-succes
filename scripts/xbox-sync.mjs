@@ -65,10 +65,14 @@ const players = [{ gamertag: myName, me: true, pic: pic(me) || fixPic(before(myN
 for (const tag of (process.env.VS_GAMERTAGS || '').split(',').map(s => s.trim()).filter(Boolean)) {
   const gt = tag.split('#')[0]; // pseudo affiché, sans le suffixe #1234
   try {
+    // une recherche sur deux répond vide alors que le profil existe : on passe alors à une autre adresse
+    const q = encodeURIComponent(tag.replace('#', ''));
     let prof;
-    for (let i = 0; i < 3 && !prof?.id; i++) { // la recherche répond parfois vide alors que le profil existe
-      if (i) await new Promise(r => setTimeout(r, 3000));
-      prof = (await api('/v2/friends/search?gt=' + encodeURIComponent(tag.replace('#', '')))).profileUsers?.[0];
+    for (const p of ['/v2/friends/search?gt=' + q, '/v2/search/' + q, '/v2/friends/search/' + q]) {
+      const r = await api(p).catch(() => ({})), x = r.people?.find(x => x.gamertag === tag.replace('#', ''));
+      prof = x ? { id: x.xuid, settings: [{ id: 'Gamertag', value: x.gamertag }, { id: 'GameDisplayPicRaw', value: x.displayPicRaw }] } : r.profileUsers?.[0];
+      if (prof?.id) break;
+      console.error(`${p.split(q)[0]} : réponse vide`);
     }
     const xuid = prof?.id;
     if (!xuid) throw new Error('gamertag introuvable');
